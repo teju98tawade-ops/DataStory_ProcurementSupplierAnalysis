@@ -1,78 +1,346 @@
+
 ---
-title: "Data Story Example Slides"
-format: revealjs
+title: "When Medical Deliveries Miss the Schedule"
+subtitle: "A data story from SCMS delivery records, 2006–2015"
+author: "Tejaswini Patil"
+format:
+  revealjs:
+    theme: simple
+    css: presentation-theme.css
+    slide-level: 2
+    navigation-mode: linear
+    slide-number: true
+    transition: fade
+    center: false
+    controls: true
+    progress: true
+    width: 1280
+    height: 720
+    margin: 0.06
+    auto-stretch: false
+    incremental: false
 ---
 
-## Slide-deck for your presentation
+## Behind every delivery date is a question
 
-::: {.incremental}
-- This is an exmple file for a slide-deck of a data story in a *narrative structure*. 
-    - See *Effective Data Storytelling*, Brent Dykes (2020), Figure 4.3.
-- **Narrative structure** means, that the slide-deck can be used to tell a story in a **linear way** in front of an audience while going through the slides.  
-- This slidedeck is made with quarto revealjs. Documentation: [Quarto > Presentations > Revealjs](https://quarto.org/docs/presentations/revealjs/)
-- It is written a bit similar to a report. Each `## Headline` becomes a slide title and defines a slide. You just use less text, more often in lists, and more visuals. 
-- You can go interactive easily because it is HTML. 
+::: {.eyebrow}
+THE PROBLEM
 :::
 
+::: {.hero-statement}
+Medical supplies need to arrive **when they are needed**.
+:::
 
-## Visuals
+But what do the historical delivery records tell us?
 
-```{r}
-#| echo: false # This shows no code
+::: {.question-box}
+**Our research question**
 
-library(tidyverse)
-df <- read_csv("data/country_panel_wdi_who.csv", show_col_types = FALSE)
-df |>
-  filter(year %in% c(1978, 1998, 2018)) |>
-  ggplot(aes(
-    x = gdp_per_capita_usd,
-    y = life_expectancy_years,
-    size = total_population,
-    color = region
-  )) +
-  geom_point(alpha = 0.8) +
-  scale_x_log10(breaks = c(300, 3000, 30000)) +
-  scale_y_continuous(limits = c(40, 87)) +
-  scale_size_area(max_size = 15) +
-  scale_color_brewer(palette = "Dark2") +
-  facet_wrap(~year) +
-  labs(x = "GDP per capita (USD)", y = "Life expectancy (years)") +
-  theme_minimal() +
-  theme(
-    legend.position = "bottom",
-    panel.border = element_rect(),
-    aspect.ratio = 1
-  ) +
-  guides(
-    size = "none",
-    color = guide_legend(ncol = 4, override.aes = list(size = 4), title = NULL)
-  )
-``` 
+How did recorded delivery timing differ across **methods**, **countries**, and **line-item values**?
+:::
 
+::: {.smallnote}
+Audience: supply-chain managers, procurement professionals, and logistics analysts.
+:::
 
+::: {.notes}
+Imagine a healthcare program waiting for medical products. It has planned around a scheduled delivery date, but the recorded arrival date is different. That difference raises an important question about delivery reliability.
 
-## More visuals
+For this Data Story, I analyzed historical records from the SCMS Delivery History Dataset, covering 2006 to 2015. I wanted to understand how recorded delivery timing differed by fulfillment method, destination country, and the value of each line item.
 
-```{r}
-df |>
-  filter(year == 2016, total_population > 20000000) |>
-  summarize(
-    mean_var = mean(life_expectancy_years),
-    .by = c(country_name, region)
-  ) |>
-  arrange(mean_var) |>
-  ggplot(aes(
-    x = mean_var,
-    y = country_name |> fct_inorder(),
-    fill = region
-  )) +
-  geom_col() +
-  labs(
-    title = "Life Expectancy, Countries with more than 20 Mio.",
-    x = "",
-    y = "",
-    fill = ""
-  ) +
-  scale_fill_brewer(palette = "Dark2") +
-  theme_minimal(base_size = 8.5)
-```
+I will begin with the overall result, then use four visualizations to show what that overall percentage hides.
+:::
+
+## The overall 11.5% late rate hides differences
+
+::: {.eyebrow}
+THE BASELINE · 10,324 LINE-ITEM RECORDS
+:::
+
+::: {.columns}
+
+::: {.column width="33%"}
+::: {.stat-card .early-card}
+[27.3%]{.stat-number}
+
+**Early**
+
+2,814 records
+:::
+:::
+
+::: {.column width="33%"}
+::: {.stat-card .ontime-card}
+[61.3%]{.stat-number}
+
+**On time**
+
+6,324 records
+:::
+:::
+
+::: {.column width="33%"}
+::: {.stat-card .late-card}
+[11.5%]{.stat-number}
+
+**Late**
+
+1,186 records
+:::
+:::
+
+:::
+
+::: {.insight}
+**88.5%** were recorded on or before schedule. But was that true for every group?
+:::
+
+::: {.smallnote}
+These are product line-item records, not independent physical shipments.
+:::
+
+::: {.notes}
+The dataset has 10,324 product line-item records. For each one, I compared the scheduled delivery date with the recorded actual delivery date.
+
+About 27 percent were early, 61 percent had matching dates, and 11.5 percent were late. This means around 88.5 percent were recorded on or before schedule.
+
+At first, the overall result looks encouraging. But the average cannot tell us whether the same pattern appears for every delivery method, year, or destination. So my first question was: does the fulfillment method make a difference?
+:::
+
+## RDC recorded over three times the late rate
+
+::: {.eyebrow}
+FINDING 01 · FULFILLMENT METHOD
+:::
+
+![](figures/delivery_methods.png){.chart-image}
+
+::: {.insight}
+**Direct Drop: 5.3% late** · **From RDC: 17.2% late**
+:::
+
+::: {.notes}
+This chart compares two fulfillment methods: Direct Drop and From RDC, which means from a regional distribution center.
+
+Each horizontal bar represents 100 percent of the records within that method. Green means early, blue means exactly on time, and coral means late.
+
+The important difference is on the right. Only 5.3 percent of Direct Drop records were late, compared with 17.2 percent for RDC. That is more than three times as high.
+
+But we should not conclude that RDC caused the difference. The two methods might serve different products, countries, or schedules.
+
+The next question is whether this difference was stable over time.
+:::
+
+## The gap between methods changed over time
+
+::: {.eyebrow}
+FINDING 02 · DELIVERY YEAR
+:::
+
+![](figures/late_deliveries_over_time.png){.chart-image}
+
+::: {.insight}
+In **2014**, RDC recorded **37.4% late**, compared with **2.0%** for Direct Drop.
+:::
+
+::: {.notes}
+Now we can see the recorded late percentage by actual delivery year.
+
+The two lines do not follow the same pattern. In several years after 2009, RDC had a much higher late percentage than Direct Drop.
+
+For example, in 2014, the RDC rate was 37.4 percent, while Direct Drop was only about 2 percent.
+
+However, there is a warning here. The share of RDC records with exactly matching scheduled and actual dates changed sharply around 2010. That raises the possibility that scheduling or data-recording practices changed.
+
+We cannot prove that operational performance became worse. Also, 2015 contains only a partial year of recorded actual deliveries.
+
+Next, I looked at differences between destination countries.
+:::
+
+## Some destinations had higher recorded late rates
+
+::: {.eyebrow}
+FINDING 03 · DESTINATION COUNTRIES
+:::
+
+![](figures/country_late_delivery_rates.png){.chart-image}
+
+::: {.insight}
+Among countries with **at least 100 records**, Congo, DRC had the highest rate: **24.9%**.
+:::
+
+::: {.notes}
+This chart compares destination countries. I used percentages rather than the number of late records, because countries have very different sample sizes.
+
+I also required at least 100 line-item records per country, to avoid making a ranking from very small groups.
+
+Among the eligible countries, Congo, DRC had the highest recorded late percentage at 24.9 percent. Mozambique followed at 18.4 percent, and Zambia at 15.8 percent.
+
+This does not mean the country itself caused delays or has a worse supply chain. The countries may differ in routes, products, delivery years, and fulfillment methods.
+
+The chart tells us which destinations may deserve a closer look.
+:::
+
+## Higher-value line items had higher late rates
+
+::: {.eyebrow}
+FINDING 04 · LINE-ITEM VALUE
+:::
+
+![](figures/product_value_late_delivery.png){.chart-image}
+
+::: {.insight}
+Overall: **6.8% late** in the lowest-value group versus **16.6%** in the highest.
+:::
+
+::: {.notes}
+My fourth question was whether recorded delivery timing was related to line-item value.
+
+I divided records with positive total line-item values into four groups, from lowest to highest. The chart compares Direct Drop and RDC within those groups.
+
+For Direct Drop, the late percentage rises from about 1.7 to 13 percent. For RDC, it rises from 14.8 to 19.3 percent.
+
+Across both methods, the lowest-value group had a late rate of about 6.8 percent, compared with 16.6 percent in the highest-value group.
+
+This is an association, not causation. High-value records may involve different products, quantities, or destinations. Also, line-item value is not the unit price of a product.
+:::
+
+## One line item does not equal one shipment
+
+::: {.eyebrow}
+DATA VALIDATION
+:::
+
+::: {.lead}
+**10,324** line-item records → **7,030** method-and-document groups
+:::
+
+::: {.columns}
+
+::: {.column width="50%"}
+::: {.doc-card}
+[6.94%]{.doc-number}
+
+**Direct Drop**
+
+249 of 3,590 groups had at least one late item
+:::
+:::
+
+::: {.column width="50%"}
+::: {.doc-card}
+[16.16%]{.doc-number}
+
+**From RDC**
+
+556 of 3,440 groups had at least one late item
+:::
+:::
+
+:::
+
+::: {.insight}
+The broad difference remained after grouping records by delivery document.
+:::
+
+::: {.smallnote}
+Document groups are not verified unique physical shipments.
+:::
+
+::: {.notes}
+Before making recommendations, I checked an important limitation in the dataset.
+
+One physical delivery document can contain several product line items. So counting every row as a separate shipment would be misleading.
+
+I grouped the records by fulfillment method and document number. That produced 7,030 groups.
+
+For Direct Drop, 6.94 percent of groups contained at least one late line item. For RDC, the figure was 16.16 percent.
+
+This supports the broad difference between methods, but it still does not prove that each document group equals one physical shipment. It is a useful validation check, not a shipment-level performance measure.
+:::
+
+## What should supply-chain managers investigate?
+
+::: {.eyebrow}
+PRACTICAL IMPLICATIONS
+:::
+
+::: {.columns}
+
+::: {.column width="33%"}
+::: {.action-card}
+[01]{.action-number}
+
+**Check scheduling**
+
+Why did RDC date patterns shift after 2009?
+:::
+:::
+
+::: {.column width="33%"}
+::: {.action-card}
+[02]{.action-number}
+
+**Review destinations**
+
+Which routes deserve a closer look?
+:::
+:::
+
+::: {.column width="33%"}
+::: {.action-card}
+[03]{.action-number}
+
+**Compare like with like**
+
+Could product mix and order value explain some differences?
+:::
+:::
+
+:::
+
+::: {.smallnote}
+These comparisons describe recorded date patterns; they do not establish causes.
+:::
+
+::: {.notes}
+What can a supply-chain manager do with these findings?
+
+I would suggest three areas for further investigation.
+
+First, check whether delivery schedules and data-entry rules were consistent, especially for RDC around 2010.
+
+Second, review the destinations and routes with higher recorded late percentages, but compare similar products and delivery methods.
+
+Third, investigate whether the relationship with line-item value is really about value, or whether it reflects different quantities or product types.
+
+The dataset helps us ask better questions. It cannot, on its own, tell us which operational change would solve the problem.
+:::
+
+## One overall percentage does not tell the story
+
+::: {.eyebrow}
+THE TAKEAWAY
+:::
+
+::: {.closing-statement}
+**11.5% late overall** was only the beginning.
+:::
+
+Looking by **method, year, country, and value** revealed the differences behind that average.
+
+::: {.closing-bottom}
+**Visualizations show us where to investigate. More operational evidence is needed to explain why.**
+:::
+
+::: {.smallnote}
+Source: USAID/PEPFAR SCMS Delivery History Dataset (2006–2015). Analysis: Python, pandas, Matplotlib, Quarto.
+:::
+
+::: {.notes}
+To conclude, 11.5 percent of records were late overall. But the four visualizations showed that the patterns differed by fulfillment method, year, country, and line-item value.
+
+The main lesson is that one average does not describe the full story. Visualizations can help us identify where to investigate, but additional operational evidence is needed to explain the reasons.
+
+Thank you. I look forward to your questions.
+:::

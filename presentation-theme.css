@@ -1,0 +1,285 @@
+
+/* SCMS Data Story — custom RevealJS theme */
+
+:root {
+  --navy: #16243e;
+  --ink: #23314a;
+  --muted: #69798b;
+  --teal: #008e87;
+  --coral: #df6357;
+  --pale: #f1f6fa;
+  --line: #dbe5ec;
+}
+
+/* General slide typography */
+
+.reveal {
+  color: var(--ink);
+  font-family: "Aptos", "Segoe UI", Arial, sans-serif;
+  font-size: 29px;
+}
+
+.reveal .slides section {
+  text-align: left;
+}
+
+.reveal h2 {
+  font-family: "Aptos Display", "Segoe UI", Arial, sans-serif;
+  color: var(--navy);
+  font-size: 1.17em;
+  font-weight: 750;
+  line-height: 1.10;
+  margin: 0 0 0.18em 0;
+  letter-spacing: -0.028em;
+  text-transform: none;
+}
+
+.reveal h3 {
+  color: var(--navy);
+  text-transform: none;
+}
+
+.reveal p {
+  line-height: 1.26;
+  margin: 0.37em 0;
+}
+
+.reveal strong {
+  color: var(--navy);
+}
+
+/* Section labels */
+
+.reveal .eyebrow {
+  color: var(--teal);
+  font-size: 0.50em;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  line-height: 1.45;
+  margin: 0.15em 0 0.45em 0;
+}
+
+/* Opening slide content */
+
+.reveal .hero-statement {
+  color: var(--navy);
+  font-size: 1.12em;
+  font-weight: 700;
+  line-height: 1.23;
+  margin: 0.65em 0;
+}
+
+.reveal .question-box {
+  background: var(--pale);
+  border-left: 7px solid var(--teal);
+  border-radius: 5px 15px 15px 5px;
+  padding: 18px 28px;
+  margin-top: 24px;
+  font-size: 0.90em;
+}
+
+.reveal .question-box p {
+  margin: 0.18em 0;
+}
+
+/* Shared card styles */
+
+.reveal .stat-card,
+.reveal .doc-card,
+.reveal .action-card {
+  background: #f7f9fb;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  box-sizing: border-box;
+  padding: 22px 18px;
+  text-align: center;
+}
+
+/* Early / on-time / late statistic cards */
+
+.reveal .stat-card {
+  min-height: 238px;
+}
+
+.reveal .stat-card .stat-number {
+  display: block;
+  font-size: 1.75em;
+  font-weight: 800;
+  margin: 0.25em 0 0.22em;
+  line-height: 1.1;
+}
+
+.reveal .stat-card p {
+  font-size: 0.70em;
+  line-height: 1.45;
+}
+
+.reveal .early-card .stat-number {
+  color: #387db0;
+}
+
+.reveal .ontime-card .stat-number {
+  color: var(--teal);
+}
+
+.reveal .late-card .stat-number {
+  color: var(--coral);
+}
+
+/* Document validation slide */
+
+.reveal .lead {
+  font-size: 1.16em;
+  color: var(--navy);
+  margin: 0.5em 0 0.8em;
+}
+
+.reveal .doc-card {
+  min-height: 230px;
+}
+
+.reveal .doc-card .doc-number {
+  display: block;
+  font-weight: 800;
+  font-size: 1.75em;
+  color: var(--coral);
+  margin: 0.15em 0;
+}
+
+.reveal .doc-card p {
+  font-size: 0.74em;
+}
+
+/* Management recommendation cards */
+
+.reveal .action-card {
+  min-height: 257px;
+  text-align: left;
+  padding: 20px 21px;
+}
+
+.reveal .action-card .action-number {
+  display: block;
+  font-weight: 800;
+  color: var(--teal);
+  font-size: 1.45em;
+  margin: 0 0 0.1em 0;
+}
+
+.reveal .action-card p {
+  font-size: 0.78em;
+  line-height: 1.4;
+}
+
+.reveal .action-card strong {
+  font-size: 1.08em;
+}
+
+/* Chart display */
+
+.reveal img.chart-image {
+  display: block;
+  height: 535px;
+  width: auto;
+  max-height: 75vh;
+  max-width: 100%;
+  object-fit: contain;
+  margin: 0 auto 2px auto;
+  border-radius: 7px;
+}
+
+/* Main finding underneath charts */
+
+.reveal .insight {
+  border-top: 3px solid var(--teal);
+  background: var(--pale);
+  color: var(--navy);
+  padding: 10px 16px;
+  border-radius: 0 0 11px 11px;
+  font-size: 0.80em;
+  line-height: 1.15;
+  margin-top: 5px;
+}
+
+.reveal .insight p {
+  margin: 0.05em 0;
+}
+
+/* Small methodological notes */
+
+.reveal .smallnote {
+  font-size: 0.52em;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+/* Conclusion */
+
+.reveal .closing-statement {
+  font-size: 1.38em;
+  line-height: 1.15;
+  color: var(--navy);
+  margin: 1.0em 0 0.55em;
+}
+
+.reveal .closing-bottom {
+  padding: 15px 20px;
+  color: var(--teal);
+  border-left: 6px solid var(--teal);
+  margin-top: 0.9em;
+  font-size: 1.04em;
+}
+
+/* Navigation indicators */
+
+.reveal .slide-number {
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.reveal .progress {
+  color: var(--teal);
+  height: 4px;
+}
+
+/* Title slide */
+
+.reveal #title-slide {
+  background: linear-gradient(
+    128deg,
+    #14233b 0%,
+    #213b57 73%,
+    #0b817c 100%
+  );
+  border-radius: 22px;
+  box-sizing: border-box;
+  color: white;
+  padding: 72px 70px;
+  min-height: 610px;
+}
+
+.reveal #title-slide h1 {
+  color: white;
+  font-family: "Aptos Display", "Segoe UI", Arial, sans-serif;
+  font-size: 1.72em;
+  font-weight: 800;
+  line-height: 1.09;
+  letter-spacing: -0.037em;
+  text-align: left;
+  text-transform: none;
+  margin: 0 0 0.40em;
+}
+
+.reveal #title-slide .subtitle {
+  color: #d6e7ed;
+  font-size: 0.92em;
+  text-align: left;
+  margin-bottom: 1.7em;
+}
+
+.reveal #title-slide .author {
+  color: white;
+  font-size: 0.80em;
+  text-align: left;
+  font-weight: 700;
+}

@@ -1,0 +1,1690 @@
+
+---
+title: "SCMS Supply Chain — Data Exploration"
+subtitle: "Visual Communication and Data Storytelling"
+format: html
+jupyter: python3
+---
+
+# Introduction
+
+Delivering medicines on time is important for healthcare systems, especially when products are supplied to different countries. Delays can affect the availability of essential medical supplies.
+
+In this project, we analyze the **SCMS Delivery History Dataset**, which contains 10,324 records of medical product deliveries from 2006 to 2015.
+
+We use data analysis and visualizations to understand delivery performance and explore differences across countries, delivery methods, and product values.
+
+## Research Question
+
+**How did delivery performance differ across delivery methods, countries, and product values?**
+
+### Supporting Questions
+
+1. How often were deliveries early, on time, or late?
+2. Which delivery method performed better: Direct Drop or Regional Distribution Center (RDC)?
+3. Which countries had the highest percentage of late deliveries?
+4. Were higher-value products more likely to be delivered late?
+
+## Project Objective
+
+The objective of this project is to **analyze and visualize delivery performance** using historical SCMS data.
+
+We aim to identify delivery patterns, compare different delivery methods and countries, and explore whether product value is related to delivery timing.
+
+Our goal is to present the findings through a clear and meaningful Data Story that is easy for everyone to understand.
+
+# Load the Dataset
+
+```{python}
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from IPython.display import display
+from pathlib import Path
+
+# Define the dataset filename
+filename = "SCMS_Delivery_History_Dataset_20150929.csv"
+
+# Find the dataset from either working directory
+file_path = Path("data") / filename
+
+if not file_path.exists():
+    file_path = (
+        Path("DataStory_ProcurementSupplierAnalysis")
+        / "data"
+        / filename
+    )
+
+# Verify the file location
+print("File found:", file_path.exists())
+
+# Load the dataset
+df = pd.read_csv(file_path, encoding="cp1252")
+
+# Display the dataset
+print("Dataset shape:", df.shape)
+display(df.head())
+
+```
+
+
+# Understanding the Dataset Structure
+
+Before starting the analysis, we examine the structure
+and completeness of the SCMS Delivery History Dataset.
+
+This helps us identify relevant variables and potential
+data-quality issues.
+
+## Column Overview
+
+```{python}
+# Create a summary of all dataset columns
+
+column_summary = pd.DataFrame({
+    "Column Name": df.columns,
+    "Data Type": df.dtypes.astype(str).values,
+    "Non-Missing Values": df.notna().sum().values,
+    "Missing Values": df.isna().sum().values,
+    "Missing (%)": (df.isna().mean() * 100).round(2).values
+})
+
+# Display the summary
+display(column_summary)
+```
+
+
+## Checking Numeric Data Quality
+
+Some columns are stored as text even though they represent numerical information.
+
+We examine these columns to identify values that cannot be converted into numbers.
+
+```{python}
+# Columns that should contain numeric values
+numeric_columns = [
+    "Weight (Kilograms)",
+    "Freight Cost (USD)"
+]
+
+for col in numeric_columns:
+    print(f"\nColumn: {col}")
+
+    # Try converting the values to numbers
+    numeric_values = pd.to_numeric(
+        df[col], errors="coerce"
+    )
+
+    # Find values that cannot be converted
+    invalid_values = df.loc[
+        numeric_values.isna() & df[col].notna(),
+        col
+    ]
+
+    print("Non-numeric records:", len(invalid_values))
+    print("\nExamples of non-numeric values:")
+    print(invalid_values.value_counts().head(10))
+```
+
+
+### Preliminary Data Quality Findings
+
+The initial data-quality assessment identified non-numeric entries in two columns:
+
+- **Weight (Kilograms):** 3,952 records (38.28%).
+- **Freight Cost (USD):** 4,126 records (39.96%).
+
+These entries include descriptions such as "Weight Captured
+Separately", "Freight Included in Commodity Cost", and
+references to other shipment records.
+
+These values should not automatically be treated as zero
+or removed from the dataset.
+
+Since the main research question focuses on delivery
+timing, fulfillment methods, destination countries, and
+product values, these two columns are not essential for
+the primary analysis.
+
+The original values will be preserved.
+
+
+#  Delivery Date Quality
+
+Delivery dates are essential for evaluating recorded
+delivery performance.
+
+Before calculating delivery differences, we convert
+the date columns into datetime format and check
+whether any values cannot be interpreted.
+
+## Convert Delivery Dates
+
+```{python}
+# Create a working copy to preserve the original data
+df_clean = df.copy()
+
+# Define the date columns
+date_columns = [
+    "Scheduled Delivery Date",
+    "Delivered to Client Date"
+]
+
+# Convert dates from text into datetime
+for col in date_columns:
+    df_clean[col] = pd.to_datetime(
+        df_clean[col],
+        format="%d-%b-%y",
+        errors="coerce"
+    )
+
+# Display the converted dates
+display(df_clean[date_columns].head())
+```
+
+## Check Date Conversion
+
+```{python}
+# Check missing or invalid dates after conversion
+
+for col in date_columns:
+    print(f"\nColumn: {col}")
+    print("Invalid dates:", df_clean[col].isna().sum())
+    print("Earliest date:", df_clean[col].min())
+    print("Latest date:", df_clean[col].max())
+```
+
+
+## Calculate Delivery Differences
+
+To examine delivery timing, we calculate the difference
+between the actual and scheduled delivery dates.
+
+A positive value indicates a delivery recorded later than
+scheduled, while a negative value indicates an earlier
+delivery.
+
+```{python}
+# Calculate delivery difference in days
+df_clean["delivery_difference_days"] = (
+    df_clean["Delivered to Client Date"]
+    - df_clean["Scheduled Delivery Date"]
+).dt.days
+
+# Display the first 10 records
+display(
+    df_clean[
+        [
+            "Country",
+            "Fulfill Via",
+            "Scheduled Delivery Date",
+            "Delivered to Client Date",
+            "delivery_difference_days"
+        ]
+    ].head(10)
+)
+
+# Examine the distribution
+print("Delivery difference summary:")
+print(
+    df_clean["delivery_difference_days"].describe()
+)
+
+# Check extreme values
+print("\nMinimum difference:",
+      df_clean["delivery_difference_days"].min())
+
+print("Maximum difference:",
+      df_clean["delivery_difference_days"].max())
+```
+
+
+
+## Investigating Extreme Delivery Differences
+
+The initial analysis identified delivery differences ranging
+from -372 to +192 days.
+
+Before interpreting delivery performance, we examine
+records with unusually large differences between scheduled
+and actual delivery dates.
+
+These records will be investigated rather than
+automatically removed.
+
+```{python}
+# Select columns needed to investigate unusual records
+inspection_columns = [
+    "ID",
+    "Country",
+    "Fulfill Via",
+    "PO / SO #",
+    "Scheduled Delivery Date",
+    "Delivered to Client Date",
+    "delivery_difference_days"
+]
+
+# Display the 10 most extreme early deliveries
+print("10 most extreme early deliveries:")
+
+display(
+    df_clean.nsmallest(
+        10, "delivery_difference_days"
+    )[inspection_columns]
+)
+
+# Display the 10 most extreme late deliveries
+print("10 most extreme late deliveries:")
+
+display(
+    df_clean.nlargest(
+        10, "delivery_difference_days"
+    )[inspection_columns]
+)
+```
+
+
+### Preliminary Findings: Extreme Delivery Differences
+
+The analysis identified unusually large negative delivery
+differences, with some records showing deliveries more
+than one year before their scheduled dates.
+
+An examination of the ten most extreme early-delivery
+records revealed that they belong to only four distinct
+PO/SO numbers.
+
+Several line items share identical order numbers and
+delivery dates. This indicates that individual records
+should not automatically be interpreted as independent
+shipments.
+
+The unusually large negative differences require
+further investigation. Possible explanations include
+date-recording errors or changes to delivery schedules,
+but these cannot be confirmed from the current analysis.
+
+No records have been removed or modified at this stage.
+
+
+## Classifying Delivery Performance
+
+We classify each line-item record according to the
+difference between the scheduled and actual delivery dates.
+
+- **Early:** Delivered before the scheduled date.
+- **On Time:** Delivered on the scheduled date.
+- **Late:** Delivered after the scheduled date.
+
+```{python}
+# Create delivery status categories
+df_clean["delivery_status"] = np.select(
+    [
+        df_clean["delivery_difference_days"] < 0,
+        df_clean["delivery_difference_days"] == 0,
+        df_clean["delivery_difference_days"] > 0
+    ],
+    [
+        "Early",
+        "On Time",
+        "Late"
+    ],
+    default="Unknown"
+)
+
+# Count records in each category
+status_counts = (
+    df_clean["delivery_status"]
+    .value_counts()
+    .reindex(["Early", "On Time", "Late", "Unknown"],
+             fill_value=0)
+)
+
+# Calculate percentages
+status_summary = pd.DataFrame({
+    "Records": status_counts,
+    "Percentage": (
+        status_counts / len(df_clean) * 100
+    ).round(2)
+})
+
+display(status_summary)
+```
+
+
+## Comparing Delivery Methods
+
+We compare the percentage of early, on-time, and
+late line-item records for each fulfillment method.
+
+```{python}
+# Count records by fulfillment method
+method_counts = pd.crosstab(
+    df_clean["Fulfill Via"],
+    df_clean["delivery_status"]
+)
+
+print("Number of records:")
+display(method_counts)
+
+# Calculate percentages within each method
+method_percentages = (
+    pd.crosstab(
+        df_clean["Fulfill Via"],
+        df_clean["delivery_status"],
+        normalize="index"
+    ) * 100
+)
+
+method_percentages = method_percentages.reindex(
+    columns=["Early", "On Time", "Late"],
+    fill_value=0
+).round(2)
+
+print("Percentage by delivery method:")
+display(method_percentages)
+```
+
+
+## Visualizing Delivery Performance by Method
+
+The following chart compares the percentage of early,
+on-time, and late line-item records for each fulfillment
+method.
+
+
+```{python}
+#| label: fig-delivery-methods
+#| fig-cap: "Delivery timing by fulfillment method."
+#| fig-align: center
+#| out-width: "100%"
+
+from matplotlib.patches import Patch
+from pathlib import Path
+
+# Use percentages without rounding the bar widths
+plot_data = (
+    pd.crosstab(
+        df_clean["Fulfill Via"],
+        df_clean["delivery_status"],
+        normalize="index"
+    ) * 100
+).loc[
+    ["Direct Drop", "From RDC"],
+    ["Early", "On Time", "Late"]
+]
+
+record_counts = df_clean["Fulfill Via"].value_counts()
+
+colors = {
+    "Early": "#25956C",
+    "On Time": "#5488C7",
+    "Late": "#D97058"
+}
+
+# PDF-friendly figure size
+fig = plt.figure(figsize=(9, 5.2), facecolor="white")
+ax = fig.add_axes([0.23, 0.32, 0.70, 0.35])
+
+y = np.arange(len(plot_data))
+left = np.zeros(len(plot_data))
+
+# Create the stacked bars
+for status in ["Early", "On Time", "Late"]:
+    values = plot_data[status].to_numpy()
+
+    ax.barh(
+        y,
+        values,
+        left=left,
+        height=0.46,
+        color=colors[status]
+    )
+
+    for i, value in enumerate(values):
+        # Put small percentage labels outside the bar
+        if value < 7:
+            ax.text(
+                left[i] + value + 0.7,
+                y[i],
+                f"{value:.1f}%",
+                ha="left",
+                va="center",
+                color=colors[status],
+                fontsize=9,
+                fontweight="bold"
+            )
+        else:
+            ax.text(
+                left[i] + value / 2,
+                y[i],
+                f"{value:.1f}%",
+                ha="center",
+                va="center",
+                color="white",
+                fontsize=9,
+                fontweight="bold"
+            )
+
+    left += values
+
+# Show method names and record counts
+ax.set_yticks(y)
+ax.set_yticklabels([
+    f"{method}\n{record_counts[method]:,} records"
+    for method in plot_data.index
+])
+
+ax.invert_yaxis()
+ax.set_xlim(0, 108)
+ax.set_xticks(range(0, 101, 20))
+
+ax.set_xlabel(
+    "Share of line-item records (%)",
+    labelpad=8
+)
+
+# Clean chart styling
+ax.grid(
+    axis="x",
+    color="#E4E8EE",
+    linewidth=0.8
+)
+ax.set_axisbelow(True)
+
+for spine in ax.spines.values():
+    spine.set_visible(False)
+
+ax.tick_params(axis="both", length=0, labelsize=9, pad=7)
+
+# Simple title
+fig.text(
+    0.055, 0.94,
+    "Which Fulfillment Method Had a Higher Recorded Late Rate?",
+    fontsize=15.2,
+    fontweight="bold",
+    color="#172033"
+)
+
+# Subtitle using actual percentages
+direct_late = plot_data.loc["Direct Drop", "Late"]
+rdc_late = plot_data.loc["From RDC", "Late"]
+
+fig.text(
+    0.055, 0.86,
+    f"Late records: Direct Drop {direct_late:.1f}%"
+    f"  |  RDC {rdc_late:.1f}%",
+    fontsize=10.5,
+    color="#49566A"
+)
+
+# Legend in its own row
+legend_items = [
+    Patch(facecolor=colors[status], label=status)
+    for status in ["Early", "On Time", "Late"]
+]
+
+fig.legend(
+    handles=legend_items,
+    loc="upper left",
+    bbox_to_anchor=(0.22, 0.795),
+    ncol=3,
+    frameon=False,
+    fontsize=9.5
+)
+
+# Notes below the chart
+fig.text(
+    0.055, 0.125,
+    "Note: Shares refer to line-item records, "
+    "not unique shipments.",
+    fontsize=8.5,
+    color="#637083"
+)
+
+fig.text(
+    0.055, 0.075,
+    "Source: SCMS Delivery History Dataset, 2006-2015.",
+    fontsize=8.5,
+    color="#637083"
+)
+
+# Save high-resolution image for the final report
+Path("figures").mkdir(exist_ok=True)
+
+fig.savefig(
+    "figures/delivery_methods.png",
+    dpi=300,
+    facecolor="white"
+)
+
+plt.show()
+```
+
+
+### Preliminary Finding: Fulfillment Method Comparison
+
+Direct Drop had a lower recorded late-delivery rate
+(5.26%) than RDC fulfillment (17.15%).
+
+Direct Drop also had a much higher percentage of records
+delivered exactly on the scheduled date (86.50%)
+compared with RDC (38.27%).
+
+These differences are descriptive and do not prove that
+one fulfillment method caused better delivery performance.
+
+Further checks of repeated shipment records and date
+recording practices are necessary.
+
+
+
+## Checking Exact Date Matches by Year
+
+We check how often scheduled and actual delivery
+dates were exactly the same in each year.
+
+```{python}
+#| echo: false
+#| warning: false
+
+# Extract the actual delivery year
+df_clean["delivery_year"] = (
+    df_clean["Delivered to Client Date"].dt.year
+)
+
+# Calculate exact date matches by method and year
+yearly_check = (
+    df_clean
+    .groupby(["Fulfill Via", "delivery_year"])
+    .agg(
+        Records=("ID", "size"),
+        Exact_Matches=(
+            "delivery_difference_days",
+            lambda x: (x == 0).sum()
+        )
+    )
+    .reset_index()
+)
+
+# Calculate percentage of exact matches
+yearly_check["Exact_Match_Percentage"] = (
+    yearly_check["Exact_Matches"]
+    / yearly_check["Records"] * 100
+).round(2)
+
+display(yearly_check)
+```
+
+## Late Delivery Rates by Year and Method
+
+We examine how the percentage of late line-item
+records changed each year for Direct Drop and RDC.
+
+```{python}
+#| echo: false
+#| warning: false
+
+# Calculate late deliveries by year and method
+yearly_late = (
+    df_clean
+    .groupby(["delivery_year", "Fulfill Via"])
+    .agg(
+        Records=("ID", "size"),
+        Late_Records=(
+            "delivery_difference_days",
+            lambda x: (x > 0).sum()
+        )
+    )
+    .reset_index()
+)
+
+# Calculate the percentage of late records
+yearly_late["Late_Percentage"] = (
+    yearly_late["Late_Records"]
+    / yearly_late["Records"] * 100
+).round(2)
+
+display(yearly_late)
+```
+
+### Preliminary Finding: Changes in Date Matching
+
+The percentage of records with matching scheduled
+and actual delivery dates changed considerably over time.
+
+For RDC, exact date matches decreased from 95.82%
+in 2008 to 6.29% in 2010.
+
+Direct Drop showed relatively high percentages of
+exact date matches in most years.
+
+This may reflect changes in scheduling, operations,
+or data-recording practices. The actual reason
+cannot be confirmed from this dataset.
+
+## Visualizing Late Deliveries Over Time
+
+This chart shows how the percentage of late line-item
+records changed between 2007 and 2015.
+
+We compare Direct Drop and RDC to understand how
+delivery patterns changed over time.
+
+```{python}
+#| label: fig-late-trend
+#| fig-cap: "Late-delivery rates by year and method."
+#| fig-align: center
+#| out-width: "100%"
+#| echo: false
+#| warning: false
+
+from pathlib import Path
+
+# Calculate chart data directly from the working dataset
+yearly_plot = (
+    df_clean.assign(
+        chart_year=df_clean["Delivered to Client Date"].dt.year,
+        is_late=df_clean["delivery_difference_days"] > 0
+    )
+    .groupby(["chart_year", "Fulfill Via"])["is_late"]
+    .mean()
+    .mul(100)
+    .unstack("Fulfill Via")
+    .loc[2007:2015]
+)
+
+# Consistent colors across the project
+colors = {
+    "Direct Drop": "#5488C7",
+    "From RDC": "#D97058"
+}
+
+# Create a PDF-friendly figure
+fig = plt.figure(
+    figsize=(9, 5.2),
+    facecolor="white"
+)
+
+# Reserve separate spaces for chart and text
+ax = fig.add_axes([0.13, 0.29, 0.79, 0.40])
+ax.set_facecolor("white")
+
+# Plot both delivery methods
+for method in ["Direct Drop", "From RDC"]:
+    ax.plot(
+        yearly_plot.index,
+        yearly_plot[method],
+        color=colors[method],
+        linewidth=2.7,
+        marker="o",
+        markersize=6,
+        label=method,
+        zorder=3
+    )
+
+# Mark the change after 2009
+ax.axvline(
+    x=2009.5,
+    color="#9AA5B1",
+    linestyle="--",
+    linewidth=1.2,
+    zorder=1
+)
+
+ax.text(
+    2009.65,
+    42,
+    "After 2009",
+    fontsize=9,
+    color="#64748B"
+)
+
+# Highlight the 2014 comparison
+rdc_2014 = yearly_plot.loc[2014, "From RDC"]
+direct_2014 = yearly_plot.loc[2014, "Direct Drop"]
+
+ax.annotate(
+    f"{rdc_2014:.1f}%",
+    xy=(2014, rdc_2014),
+    xytext=(8, 8),
+    textcoords="offset points",
+    fontsize=10,
+    fontweight="bold",
+    color=colors["From RDC"]
+)
+
+ax.annotate(
+    f"{direct_2014:.1f}%",
+    xy=(2014, direct_2014),
+    xytext=(-6, 13),
+    textcoords="offset points",
+    fontsize=10,
+    fontweight="bold",
+    color=colors["Direct Drop"]
+)
+
+# Format axes
+ax.set_xlim(2007, 2015.35)
+ax.set_ylim(0, 46)
+
+ax.set_xticks(range(2007, 2016))
+ax.set_yticks(range(0, 46, 10))
+
+ax.set_ylabel(
+    "Late records (%)",
+    fontsize=10,
+    labelpad=8
+)
+
+ax.set_xlabel(
+    "Actual delivery year",
+    fontsize=10,
+    labelpad=10
+)
+
+# Clean professional appearance
+ax.grid(
+    axis="y",
+    color="#E4E8EE",
+    linewidth=0.8
+)
+ax.set_axisbelow(True)
+
+for spine in ax.spines.values():
+    spine.set_visible(False)
+
+ax.tick_params(
+    axis="both",
+    length=0,
+    labelsize=9,
+    pad=7,
+    colors="#374151"
+)
+
+# Simple chart title
+fig.text(
+    0.055,
+    0.94,
+    "How Did Late Deliveries Change Over Time?",
+    fontsize=15.2,
+    fontweight="bold",
+    color="#172033",
+    ha="left"
+)
+
+# Short explanation
+fig.text(
+    0.055,
+    0.86,
+    "RDC had higher late rates in several years after 2009.",
+    fontsize=10.5,
+    color="#49566A",
+    ha="left"
+)
+
+# Legend in a separate row
+handles, labels = ax.get_legend_handles_labels()
+
+fig.legend(
+    handles,
+    labels,
+    loc="upper left",
+    bbox_to_anchor=(0.12, 0.79),
+    ncol=2,
+    frameon=False,
+    fontsize=9.5,
+    columnspacing=2.5
+)
+
+# Notes below the x-axis
+fig.text(
+    0.055,
+    0.13,
+    "Note: Line-item records, not unique shipments. "
+    "2006 excluded because RDC had only one record.",
+    fontsize=8.2,
+    color="#637083",
+    ha="left"
+)
+
+fig.text(
+    0.055,
+    0.075,
+    "Source: SCMS Delivery History Dataset, 2006-2015.",
+    fontsize=8.5,
+    color="#637083",
+    ha="left"
+)
+
+# Save the figure for the final report
+Path("figures").mkdir(
+    parents=True,
+    exist_ok=True
+)
+
+fig.savefig(
+    "figures/late_deliveries_over_time.png",
+    dpi=300,
+    bbox_inches="tight",
+    pad_inches=0.12,
+    facecolor="white"
+)
+
+plt.show()
+```
+
+### Preliminary Finding: Delivery Timing Over Time
+
+Late-delivery percentages varied across years
+and fulfillment methods.
+
+RDC had higher percentages of late records in
+several years after 2009.
+
+In 2014, 37.37% of RDC records were late, compared
+with 1.99% for Direct Drop.
+
+These results show differences in recorded delivery
+timing. They do not prove that either method
+caused delays.
+
+The dataset does not cover the full year 2015.
+The latest recorded actual delivery date is September 14, 2015.
+Therefore, results for 2015 represent only the available records and should not be interpreted as complete annual performance.
+
+
+## Comparing Late Deliveries Across Countries
+
+We now examine how delivery performance differed
+between destination countries.
+
+Some countries received many more line-item records
+than others. Therefore, comparing only the number
+of late records would not give a fair picture.
+
+We calculate the percentage of late records for
+each country.
+
+To avoid comparisons based on very small samples,
+we focus on countries with at least 100 records.
+
+### Calculate Late Delivery Rates by Country
+
+```{python}
+#| echo: false
+#| warning: false
+
+# Calculate total and late records for each country
+country_summary = (
+    df_clean
+    .groupby("Country")
+    .agg(
+        Records=("ID", "size"),
+        Late_Records=(
+            "delivery_difference_days",
+            lambda x: (x > 0).sum()
+        )
+    )
+    .reset_index()
+)
+
+# Calculate the late-delivery percentage
+country_summary["Late_Percentage"] = (
+    country_summary["Late_Records"]
+    / country_summary["Records"] * 100
+).round(2)
+
+# Check how many countries are included
+print(
+    "Total countries:",
+    len(country_summary)
+)
+
+# Keep countries with at least 100 records
+country_filtered = country_summary[
+    country_summary["Records"] >= 100
+].copy()
+
+print(
+    "Countries with at least 100 records:",
+    len(country_filtered)
+)
+
+print(
+    "Records included in comparison:",
+    country_filtered["Records"].sum()
+)
+
+# Select the 10 countries with the highest late rates
+top_countries = (
+    country_filtered
+    .sort_values(
+        "Late_Percentage",
+        ascending=False
+    )
+    .head(10)
+    .reset_index(drop=True)
+)
+
+# Display results
+display(
+    top_countries[
+        [
+            "Country",
+            "Records",
+            "Late_Records",
+            "Late_Percentage"
+        ]
+    ]
+)
+```
+
+
+
+## Visualizing Late Deliveries Across Countries
+
+This chart compares the percentage of late line-item
+records in the 10 countries with the highest late rates.
+
+Only countries with at least 100 records are included
+to reduce the influence of very small samples.
+
+```{python}
+#| label: fig-country-late-rates
+#| fig-cap: "Countries with the highest late-delivery rates (at least 100 records)."
+#| fig-align: center
+#| out-width: "100%"
+#| echo: false
+#| warning: false
+
+from pathlib import Path
+
+# Prepare chart data directly from our working dataset
+country_plot = (
+    df_clean.groupby("Country")
+    .agg(
+        Records=("ID", "size"),
+        Late_Records=(
+            "delivery_difference_days",
+            lambda x: (x > 0).sum()
+        )
+    )
+    .reset_index()
+)
+
+# Keep countries with at least 100 records
+country_plot = country_plot[
+    country_plot["Records"] >= 100
+].copy()
+
+# Calculate the percentage of late records
+country_plot["Late_Percentage"] = (
+    country_plot["Late_Records"]
+    / country_plot["Records"] * 100
+)
+
+# Select the 10 countries with the highest rates
+country_plot = (
+    country_plot
+    .sort_values("Late_Percentage", ascending=False)
+    .head(10)
+    .reset_index(drop=True)
+)
+
+# Create a fixed-size figure suitable for PDF
+fig = plt.figure(
+    figsize=(8.8, 6.2),
+    facecolor="white"
+)
+
+# Reserve space for country names, title, and notes
+ax = fig.add_axes([0.30, 0.23, 0.63, 0.54])
+ax.set_facecolor("white")
+
+y = np.arange(len(country_plot))
+values = country_plot["Late_Percentage"].to_numpy()
+
+# Draw thin lines from zero to each rate
+ax.hlines(
+    y=y,
+    xmin=0,
+    xmax=values,
+    color="#CAD4E1",
+    linewidth=2.5,
+    zorder=2
+)
+
+# Highlight the country with the highest late rate
+dot_colors = [
+    "#D97058" if i == 0 else "#5488C7"
+    for i in range(len(country_plot))
+]
+
+ax.scatter(
+    values,
+    y,
+    s=95,
+    c=dot_colors,
+    edgecolors="white",
+    linewidths=1.3,
+    zorder=4
+)
+
+# Show the percentage next to each dot
+for i, value in enumerate(values):
+    ax.text(
+        value + 0.55,
+        y[i],
+        f"{value:.1f}%",
+        va="center",
+        ha="left",
+        fontsize=9.5,
+        fontweight="bold",
+        color="#172033"
+    )
+
+# Country names and number of records
+country_labels = [
+    f"{row['Country']}  (n={int(row['Records']):,})"
+    for _, row in country_plot.iterrows()
+]
+
+ax.set_yticks(y)
+ax.set_yticklabels(
+    country_labels,
+    fontsize=9.5,
+    color="#263449"
+)
+
+# Highest percentage at the top
+ax.invert_yaxis()
+
+# X-axis formatting
+ax.set_xlim(0, 30)
+ax.set_xticks(np.arange(0, 31, 5))
+
+ax.set_xlabel(
+    "Line-item records delivered late (%)",
+    fontsize=10,
+    labelpad=9,
+    color="#374151"
+)
+
+# Light gridlines
+ax.grid(
+    axis="x",
+    color="#E4E8EE",
+    linewidth=0.8
+)
+
+ax.set_axisbelow(True)
+
+for spine in ax.spines.values():
+    spine.set_visible(False)
+
+ax.tick_params(
+    axis="both",
+    length=0,
+    labelsize=9,
+    pad=6
+)
+
+# Main title
+fig.text(
+    0.055,
+    0.94,
+    "Which Countries Had the Highest Late-Delivery Rates?",
+    fontsize=14.3,
+    fontweight="bold",
+    color="#172033",
+    ha="left"
+)
+
+# Key finding directly below the title
+highest = country_plot.iloc[0]
+
+fig.text(
+    0.055,
+    0.86,
+    f"{highest['Country']} had the highest rate: "
+    f"{highest['Late_Percentage']:.1f}% of records were late.",
+    fontsize=10.3,
+    color="#49566A",
+    ha="left"
+)
+
+# Chart notes
+fig.text(
+    0.055,
+    0.125,
+    "Note: Top 10 of 16 eligible countries (at least 100 records).",
+    fontsize=8.5,
+    color="#637083"
+)
+
+fig.text(
+    0.055,
+    0.085,
+    "Percentages refer to line items, not unique shipments.",
+    fontsize=8.5,
+    color="#637083"
+)
+
+fig.text(
+    0.055,
+    0.045,
+    "Source: SCMS Delivery History Dataset, 2006-2015.",
+    fontsize=8.5,
+    color="#637083"
+)
+
+# Save as a high-resolution image
+Path("figures").mkdir(
+    parents=True,
+    exist_ok=True
+)
+
+fig.savefig(
+    "figures/country_late_delivery_rates.png",
+    dpi=300,
+    bbox_inches="tight",
+    pad_inches=0.12,
+    facecolor="white"
+)
+
+plt.show()
+```
+
+### Preliminary Finding: Differences Between Countries
+
+Late-delivery percentages differed across countries.
+
+Among countries with at least 100 line-item records,
+Congo, DRC had the highest late rate at 24.92%.
+
+Mozambique followed with 18.38%, and Zambia with 15.81%.
+
+However, the number of records also matters. Nigeria
+had 142 late records, compared with 83 for Congo, DRC,
+but its late-delivery percentage was lower.
+
+These are descriptive differences. Country comparisons
+may also be influenced by delivery methods, years, and
+other factors.
+
+
+
+## Does Product Value Affect Delivery Timing?
+
+We now examine whether higher-value line items
+were more likely to be delivered late.
+
+We use the "Line Item Value" column, which records
+the value of each product line item in US dollars.
+
+To make the comparison understandable, we divide
+the records into four value groups, from lowest
+to highest.
+
+Each group contains approximately 25% of the records.
+
+### Checking Product Values
+
+```{python}
+#| echo: false
+#| warning: false
+
+# Convert values to numeric
+df_clean["product_value"] = pd.to_numeric(
+    df_clean["Line Item Value"],
+    errors="coerce"
+)
+
+# Check the data before grouping
+print("Missing product values:")
+print(df_clean["product_value"].isna().sum())
+
+print("\nValues equal to or below zero:")
+print((df_clean["product_value"] <= 0).sum())
+
+print("\nProduct value summary (USD):")
+display(
+    df_clean["product_value"].describe(
+        percentiles=[0.25, 0.50, 0.75, 0.90, 0.95]
+    ).round(2)
+)
+```
+
+### Comparing Delivery Performance by Product Value
+
+```{python}
+#| echo: false
+#| warning: false
+
+# Work with records that have valid, positive values
+value_data = df_clean[
+    df_clean["product_value"].notna()
+    & (df_clean["product_value"] > 0)
+].copy()
+
+# Divide line-item values into four groups
+value_data["value_group"] = pd.qcut(
+    value_data["product_value"],
+    q=4,
+    labels=[
+        "Lowest 25%",
+        "Lower-middle 25%",
+        "Upper-middle 25%",
+        "Highest 25%"
+    ]
+)
+
+# Identify late records
+value_data["is_late"] = (
+    value_data["delivery_difference_days"] > 0
+)
+
+# Calculate results for each value group
+value_summary = (
+    value_data
+    .groupby("value_group", observed=True)
+    .agg(
+        Records=("ID", "size"),
+        Minimum_Value=("product_value", "min"),
+        Maximum_Value=("product_value", "max"),
+        Late_Records=("is_late", "sum"),
+        Late_Percentage=("is_late", "mean")
+    )
+    .reset_index()
+)
+
+value_summary["Late_Percentage"] *= 100
+
+print("Late deliveries by product value:")
+display(value_summary.round(2))
+```
+
+### Checking Product Value Within Each Delivery Method
+
+We also compare the value groups separately for
+Direct Drop and RDC.
+
+This helps us see whether differences between
+delivery methods influence the overall pattern.
+
+```{python}
+#| echo: false
+#| warning: false
+
+value_method_summary = (
+    value_data
+    .groupby(
+        ["value_group", "Fulfill Via"],
+        observed=True
+    )
+    .agg(
+        Records=("ID", "size"),
+        Late_Records=("is_late", "sum"),
+        Late_Percentage=("is_late", "mean")
+    )
+    .reset_index()
+)
+
+value_method_summary["Late_Percentage"] *= 100
+
+display(value_method_summary.round(2))
+```
+
+
+## Visualizing Delivery Timing by Product Value
+
+This chart compares late-delivery percentages across four
+groups of line-item values.
+
+We compare Direct Drop and RDC separately to see whether
+the pattern differs between delivery methods.
+
+```{python}
+#| label: fig-product-value
+#| fig-cap: "Late-delivery rates by line-item value and delivery method."
+#| fig-align: center
+#| out-width: "100%"
+#| echo: false
+#| warning: false
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from pathlib import Path
+
+# Prepare data from the existing working dataset
+value_plot_data = df_clean.copy()
+
+# Convert line-item value to numeric
+value_plot_data["product_value"] = pd.to_numeric(
+    value_plot_data["Line Item Value"],
+    errors="coerce"
+)
+
+# Keep valid, positive values
+value_plot_data = value_plot_data[
+    value_plot_data["product_value"].notna()
+    & (value_plot_data["product_value"] > 0)
+].copy()
+
+# Create four value groups
+group_order = [
+    "Lowest 25%",
+    "Lower-middle 25%",
+    "Upper-middle 25%",
+    "Highest 25%"
+]
+
+value_plot_data["value_group"] = pd.qcut(
+    value_plot_data["product_value"],
+    q=4,
+    labels=group_order
+)
+
+# Identify late records
+value_plot_data["is_late"] = (
+    value_plot_data["delivery_difference_days"] > 0
+)
+
+# Calculate percentages by value group and method
+value_chart = (
+    value_plot_data
+    .groupby(
+        ["value_group", "Fulfill Via"],
+        observed=True
+    )["is_late"]
+    .mean()
+    .mul(100)
+    .unstack("Fulfill Via")
+    .reindex(group_order)
+)
+
+# Colors consistent with our earlier charts
+colors = {
+    "Direct Drop": "#5488C7",
+    "From RDC": "#D97058"
+}
+
+# Create a fixed-size chart suitable for PDF
+fig = plt.figure(
+    figsize=(9, 5.5),
+    facecolor="white"
+)
+
+# Separate spaces for title, legend, bars and notes
+ax = fig.add_axes([0.12, 0.29, 0.82, 0.40])
+ax.set_facecolor("white")
+
+x = np.arange(len(group_order))
+bar_width = 0.32
+
+# Plot grouped bars
+for method, offset in [
+    ("Direct Drop", -bar_width / 2),
+    ("From RDC", bar_width / 2)
+]:
+    values = value_chart[method].to_numpy()
+
+    bars = ax.bar(
+        x + offset,
+        values,
+        width=bar_width,
+        color=colors[method],
+        label=method,
+        zorder=3
+    )
+
+    # Add percentages above each bar
+    for bar, value in zip(bars, values):
+        ax.text(
+            bar.get_x() + bar.get_width() / 2,
+            value + 0.5,
+            f"{value:.1f}%",
+            ha="center",
+            va="bottom",
+            fontsize=9.5,
+            fontweight="bold",
+            color="#172033"
+        )
+
+# X-axis labels
+ax.set_xticks(x)
+ax.set_xticklabels(
+    [
+        "Lowest\n25%",
+        "Lower-middle\n25%",
+        "Upper-middle\n25%",
+        "Highest\n25%"
+    ],
+    fontsize=9.5
+)
+
+ax.set_ylim(0, 24)
+ax.set_yticks(range(0, 25, 5))
+
+ax.set_ylabel(
+    "Late line-item records (%)",
+    fontsize=10,
+    labelpad=8
+)
+
+# Light horizontal grid
+ax.grid(
+    axis="y",
+    color="#E4E8EE",
+    linewidth=0.8
+)
+ax.set_axisbelow(True)
+
+for spine in ax.spines.values():
+    spine.set_visible(False)
+
+ax.tick_params(
+    axis="both",
+    length=0,
+    labelsize=9,
+    pad=7,
+    colors="#374151"
+)
+
+# Main title
+fig.text(
+    0.055,
+    0.94,
+    "Were Higher-Value Line Items More Likely to Be Late?",
+    fontsize=14.5,
+    fontweight="bold",
+    color="#172033"
+)
+
+# Short subtitle
+fig.text(
+    0.055,
+    0.86,
+    "Late-delivery rates increased across value groups, "
+    "especially for Direct Drop.",
+    fontsize=10,
+    color="#49566A"
+)
+
+# Legend in a separate row
+handles, labels = ax.get_legend_handles_labels()
+
+fig.legend(
+    handles,
+    labels,
+    loc="upper left",
+    bbox_to_anchor=(0.12, 0.79),
+    ncol=2,
+    frameon=False,
+    fontsize=9.5,
+    columnspacing=2.5
+)
+
+# Notes
+fig.text(
+    0.055,
+    0.14,
+    "Note: Value groups are based on total line-item value "
+    "(USD), not individual product price.",
+    fontsize=8.1,
+    color="#637083"
+)
+
+fig.text(
+    0.055,
+    0.095,
+    "Percentages refer to line-item records. "
+    "The chart shows association, not causation.",
+    fontsize=8.1,
+    color="#637083"
+)
+
+fig.text(
+    0.055,
+    0.05,
+    "Source: SCMS Delivery History Dataset, 2006-2015.",
+    fontsize=8.5,
+    color="#637083"
+)
+
+# Save high-resolution chart
+Path("figures").mkdir(
+    parents=True,
+    exist_ok=True
+)
+
+fig.savefig(
+    "figures/product_value_late_delivery.png",
+    dpi=300,
+    bbox_inches="tight",
+    pad_inches=0.12,
+    facecolor="white"
+)
+
+plt.show()
+```
+
+### Preliminary Finding: Product Value and Delivery Timing
+
+Higher-value line items were more frequently recorded
+as late in both delivery methods.
+
+For Direct Drop, the late-delivery percentage increased
+from 1.66% in the lowest value group to 12.97% in
+the highest value group.
+
+For RDC, it increased from 14.77% to 19.26%.
+
+The increase was particularly noticeable for Direct Drop.
+
+However, this does not prove that higher product value
+caused delivery delays. Other factors, such as destination
+country, delivery year, and product type, may also
+influence these differences.
+
+
+
+## Checking Repeated Delivery Records
+
+Our dataset contains product line-item records.
+
+Several records may belong to the same delivery
+document. Therefore, the number of line items
+is not necessarily the number of shipments.
+
+We compare line-item counts with delivery-document
+counts to understand this limitation.
+
+```{python}
+#| echo: false
+#| warning: false
+
+# Count unique delivery documents
+print("Total line-item records:", len(df_clean))
+
+print(
+    "Unique delivery-document numbers:",
+    df_clean["ASN/DN #"].nunique()
+)
+
+# Group records by delivery method and document
+document_summary = (
+    df_clean
+    .groupby(["Fulfill Via", "ASN/DN #"])
+    .agg(
+        Line_Items=("ID", "size"),
+        Any_Late=(
+            "delivery_difference_days",
+            lambda x: (x > 0).any()
+        ),
+        Different_Timing_Values=(
+            "delivery_difference_days",
+            "nunique"
+        )
+    )
+    .reset_index()
+)
+
+# Summarize by delivery method
+document_comparison = (
+    document_summary
+    .groupby("Fulfill Via")
+    .agg(
+        Documents=("ASN/DN #", "size"),
+        Multi_Item_Documents=(
+            "Line_Items",
+            lambda x: (x > 1).sum()
+        ),
+        Documents_With_Late_Items=("Any_Late", "sum"),
+        Documents_With_Mixed_Timing=(
+            "Different_Timing_Values",
+            lambda x: (x > 1).sum()
+        )
+    )
+)
+
+# Percentage of documents with at least one late line item
+document_comparison["Late_Document_Percentage"] = (
+    document_comparison["Documents_With_Late_Items"]
+    / document_comparison["Documents"] * 100
+).round(2)
+
+display(document_comparison)
+```
+
+
+
+### Preliminary Finding: Repeated Delivery Records
+
+The dataset contains 10,324 product line-item records.
+
+When grouped by delivery method and delivery-document
+number, these records represent 7,030 document groups.
+
+Some delivery documents contain multiple line items.
+Therefore, individual records should not be treated
+as independent shipments.
+
+For Direct Drop, 6.94% of documents contained at
+least one late line item.
+
+For RDC, this percentage was 16.16%.
+
+This supports our earlier finding that RDC had a
+higher recorded late-delivery rate.
+
+However, a document containing a late line item
+does not necessarily mean that the entire shipment
+was late.
+
+The results are descriptive and do not establish
+a causal relationship between delivery method
+and delivery timing.
