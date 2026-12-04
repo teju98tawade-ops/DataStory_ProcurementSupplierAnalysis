@@ -53,7 +53,7 @@ That is why I studied historical medical supply delivery records. My main questi
 The aim was to identify patterns that managers could investigate. To begin, let's look at the overall numbers.
 :::
 
-## The overall 11.5% late rate hides differences
+## Overall Delivery Performance
 
 ::: {.eyebrow}
 OUR STARTING POINT · 10,324 PRODUCT LINE-ITEM RECORDS
@@ -107,7 +107,7 @@ I used Python and pandas to compare the scheduled delivery date with the recorde
 About 27 percent were early, 61 percent had matching dates, and 11.5 percent were late. So almost 89 percent were on or before schedule. But this overall number may hide important differences. Let's compare delivery methods.
 :::
 
-## One delivery method had three times the late rate
+## Delivery Performance by Method
 
 ::: {.eyebrow}
 FINDING 01 · DIRECT DROP VS REGIONAL DISTRIBUTION CENTER (RDC)
@@ -132,7 +132,7 @@ Each bar shows the distribution of early, on-time and late records. About 5 perc
 This difference matters, but it does not prove that the RDC method caused delays. The methods may serve different products or destinations. Was the gap consistent over time?
 :::
 
-## The gap between methods changed over time
+## Late Delivery Trends Over Time
 
 ::: {.eyebrow}
 FINDING 02 · RECORDED DELIVERY YEAR
@@ -157,7 +157,7 @@ However, I also found a sharp change in exact date matches: for RDC, about 96 pe
 This raises a question: did operations change, or did scheduling and recording practices change? We cannot tell from these records. So I would validate the data before judging operational performance. The observations for 2015 also cover only a partial year.
 :::
 
-## Some destinations warrant a closer review
+## Late Delivery Rates by Destination Country
 
 ::: {.eyebrow}
 FINDING 03 · DESTINATION COUNTRIES
@@ -182,7 +182,7 @@ The Democratic Republic of the Congo, listed as Congo, DRC, had the highest reco
 But that does not make it the worst-performing supply chain. Countries may differ in routes, products and delivery methods. This chart helps managers decide where a closer review may be useful.
 :::
 
-## Higher-value line items were more often late
+## Delivery Performance by Line-Item Value
 
 ::: {.eyebrow}
 FINDING 04 · LINE-ITEM VALUE
@@ -207,7 +207,7 @@ About 7 percent were late in the lowest-value group, compared with about 17 perc
 But higher value is not a proven cause. These records may differ in product type, quantity or destination. It's a relationship worth investigating.
 :::
 
-## One product line item is not one shipment
+## Data Validation: Line Items and Delivery Documents
 
 ::: {.eyebrow}
 IMPORTANT DATA CHECK
@@ -257,7 +257,7 @@ So I grouped records by delivery method and document number, giving 7,030 groups
 The broad difference remained. However, the document groups are not verified physical shipments, so we must not present them as shipment-level performance.
 :::
 
-## What did we learn, and what should improve?
+## Key Findings and Recommendations
 
 ::: {.eyebrow}
 EXECUTIVE CONCLUSION · FROM FINDINGS TO ACTION
@@ -288,5 +288,5 @@ To conclude, the overall late rate was around 11.5 percent. But one delivery met
 
 For managers, the priorities are clearer delivery-date records and better understanding of where late rates are higher. I would start by checking the unusual RDC patterns around 2010, then compare similar deliveries and track the same measures consistently.
 
-These are recommended steps to investigate possible improvements, not proven explanations for the delays. The expected benefit is more trustworthy information and better delivery planning. Thank you.
+These are recommended steps to investigate possible improvements, not proven explanations for the delays. The expected benefit is more trustworthy information and better delivery planning. Thank you. 
 :::
