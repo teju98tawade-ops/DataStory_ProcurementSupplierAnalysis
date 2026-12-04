@@ -1,7 +1,7 @@
 
 ---
-title: "When Medical Deliveries Miss the Schedule"
-subtitle: "Supply Chain Management System (SCMS) delivery records, 2006–2015"
+title: "Medical Supply Chain Performance"
+subtitle: "Insights from Delivery Data | SCMS, 2006–2015"
 author: "Tejaswini Patil"
 format:
   revealjs:
@@ -288,5 +288,5 @@ To conclude, the overall late rate was around 11.5 percent. But one delivery met
 
 For managers, the priorities are clearer delivery-date records and better understanding of where late rates are higher. I would start by checking the unusual RDC patterns around 2010, then compare similar deliveries and track the same measures consistently.
 
-These are recommended steps to investigate possible improvements, not proven explanations for the delays. The expected benefit is more trustworthy information and better delivery planning.
+These are recommended steps to investigate possible improvements, not proven explanations for the delays. The expected benefit is more trustworthy information and better delivery planning. Thank you.
 :::
