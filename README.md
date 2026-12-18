@@ -3,207 +3,242 @@
 
 ### A Data Story from the SCMS Delivery History Dataset (2006–2015)
 
-**Author:** Tejaswini Patil
-**University:** Constructor University
-**Module:** Visual Communication and Data Storytelling
+**Author:** Tejaswini Patil  
+**University:** Constructor University  
+**Program:** M.Sc. Data Science for Society and Business  
+**Module:** Visual Communication and Data Storytelling  
+**Semester:** Fall 2026
 
 ---
 
 ## About the Project
 
-Reliable delivery schedules are important in medical supply chains. Healthcare organizations, procurement teams, and logistics managers depend on knowing when medical products are expected to arrive.
+Reliable delivery schedules are important in medical supply chains. Healthcare organizations, procurement teams, and logistics managers depend on timely deliveries of essential medical products.
 
-But what can historical delivery records tell us about delivery timing?
+This project analyzes 10,324 product line-item records from the Supply Chain Management System (SCMS) Delivery History Dataset, covering 2006–2015.
 
-This project analyzes **10,324 product line-item records** from the Supply Chain Management System (SCMS) Delivery History Dataset, covering 2006–2015.
+Using Python, descriptive analysis, and visual storytelling, the project explores differences in recorded delivery timing across fulfillment methods, years, destination countries, and line-item values.
 
-Using Python and data visualization, we explore differences in recorded delivery timing and communicate the findings through a narrative Data Story.
-
-The intended audience includes supply-chain managers, procurement professionals, and logistics analysts.
+The intended audience includes procurement professionals, supply chain managers, logistics analysts, and readers without a technical data science background.
 
 ## Research Question
 
-**How did recorded delivery timing differ across fulfillment methods, destination countries, and line-item values?**
+**How did recorded delivery timing differ across fulfillment methods, years, destination countries, and line-item values between 2006 and 2015?**
 
-We also examine how these patterns changed across years.
+The project examines four supporting questions:
 
-The project focuses on four main questions:
-
-1. Did recorded delivery timing differ between Direct Drop and Regional Distribution Centers (RDCs)?
-2. How did late-record percentages change over time?
+1. How did delivery timing differ between Direct Drop and Regional Distribution Centers (RDCs)?
+2. How did recorded late percentages change over time?
 3. Which destination countries had higher recorded late percentages?
 4. Were higher-value line items more frequently recorded as late?
 
 ## Dataset
 
-**Dataset:** SCMS Delivery History Dataset
-**Original data provider:** United States Agency for International Development (USAID)
-**File:** `SCMS_Delivery_History_Dataset_20150929.csv`
-**Records:** 10,324 product line items
-**Period:** 2006–2015
+| Attribute | Description |
+|---|---|
+| Dataset | SCMS Delivery History Dataset |
+| Original data provider | USAID |
+| Records | 10,324 |
+| Original variables | 33 |
+| Period | 2006–2015 |
+| File format | CSV |
+| Unit of analysis | Product line item |
 
-Public dataset reference:
-
+**Public dataset source:**  
 [Supply Chain Shipment Pricing Data — Kaggle](https://www.kaggle.com/datasets/apoorvwatsky/supply-chain-shipment-pricing-data)
 
 The dataset contains information about medical products, fulfillment methods, destination countries, scheduled and actual delivery dates, and line-item values.
 
-**Important:** Each row represents a product line item, not necessarily an independent physical shipment.
+Each record represents a product line item, not necessarily an independent physical shipment.
 
 ## Key Findings
 
-### 1. Delivery Methods Showed Different Late Rates
+### 1. Overall Delivery Timing
 
-The overall recorded late percentage differed considerably between fulfillment methods.
+Across all 10,324 records:
 
-| Fulfillment method | Late records |
+| Delivery status | Records | Percentage |
+|---|---:|---:|
+| Early | 2,814 | 27.26% |
+| On time | 6,324 | 61.26% |
+| Late | 1,186 | 11.49% |
+
+The overall late percentage provides a useful starting point but hides important differences across delivery categories.
+
+### 2. Fulfillment Methods Showed Different Late Rates
+
+| Fulfillment method | Recorded late percentage |
 |---|---:|
 | Direct Drop | 5.26% |
 | From RDC | 17.15% |
 
-RDC had more than three times the recorded late percentage of Direct Drop.
+RDC records had more than three times the recorded late percentage of Direct Drop records.
 
-However, the fulfillment methods may differ in their products, destinations, and scheduling practices. This comparison does not establish that RDC caused delays.
+![Delivery timing by fulfillment method](figures/delivery_methods.png)
 
-### 2. Delivery Timing Patterns Changed Over Time
+### 3. Delivery Timing Patterns Changed Over Time
 
 The difference between fulfillment methods was not constant.
 
 In 2014:
 
-- **Direct Drop:** 1.99% late
-- **From RDC:** 37.37% late
+- Direct Drop: 1.99% late
+- From RDC: 37.37% late
 
-The dataset also shows a sharp change in the percentage of RDC records with matching scheduled and actual delivery dates around 2010.
+Changes in exact delivery-date matches also raise questions about scheduling and data-recording practices.
 
-This raises questions about possible changes in delivery scheduling or data-recording practices.
-
-### 3. Recorded Late Rates Varied Across Countries
+### 4. Recorded Late Rates Varied Across Countries
 
 Among countries with at least 100 line-item records:
 
-| Country | Recorded late rate |
+| Country | Recorded late percentage |
 |---|---:|
 | Congo, DRC | 24.92% |
 | Mozambique | 18.38% |
 | Zambia | 15.81% |
 
-These differences can help identify destinations for further investigation. They should not be interpreted as definitive country-level performance rankings.
+These differences identify potential areas for further investigation rather than definitive country-level performance rankings.
 
-### 4. Higher-Value Line Items Were More Often Recorded Late
+### 5. Higher-Value Line Items Were More Often Recorded Late
 
-Line-item values were divided into four approximately equal-sized groups using positive values.
+- Lowest-value group: 6.79% late
+- Highest-value group: 16.61% late
 
-Across both fulfillment methods:
+Higher-value line items were associated with higher recorded late percentages. This relationship does not establish causation.
 
-- **Lowest-value group:** 6.79% late
-- **Highest-value group:** 16.61% late
+### 6. Document-Level Comparison
 
-Higher-value groups had higher recorded late percentages.
+An additional analysis grouped related line items into 7,030 document groups.
 
-This is an association, not evidence that line-item value caused delivery delays.
+The recorded difference between fulfillment methods remained visible under this alternative measurement approach.
 
 ## Data Visualizations
 
-Four visualizations communicate the main findings.
+The written report contains seven visualizations. The presentation focuses on four primary visualizations to communicate the central narrative.
 
 | Visualization | Purpose |
 |---|---|
-| Delivery timing by method | Compare early, on-time, and late records for Direct Drop and RDC |
-| Late records over time | Explore yearly changes by fulfillment method |
-| Country comparison | Identify countries with higher recorded late percentages |
-| Line-item value comparison | Explore the relationship between value groups and recorded late rates |
+| Overall delivery status | Establish the overall delivery timing pattern |
+| Delivery timing by method | Compare Direct Drop and RDC |
+| Late deliveries over time | Identify yearly changes |
+| Exact delivery-date matches | Explore changes in recorded date agreement |
+| Country comparison | Identify differences across destinations |
+| Line-item value comparison | Examine the relationship between value and delivery timing |
+| Document-group comparison | Examine whether differences remain after grouping related records |
 
-### Visualization 1: Fulfillment Methods
-
-![Comparison of recorded delivery timing by fulfillment method](figures/delivery_methods.png)
-
-The other three visualizations are available in the `figures/` folder and in the main Data Story report.
+All visualization files are stored in the `figures/` directory.
 
 ## Methodology
 
-The analysis was developed using:
+The analytical workflow includes:
 
-- **Python:** Data analysis
-- **pandas and NumPy:** Data cleaning, transformation, and aggregation
-- **Matplotlib:** Data visualization
-- **Quarto:** Reproducible HTML report and RevealJS presentation
+1. Dataset loading and structural inspection.
+2. Data quality and missing-value assessment.
+3. Conversion of scheduled and actual delivery dates.
+4. Calculation of delivery timing differences.
+5. Classification of early, on-time, and late records.
+6. Descriptive analysis across fulfillment methods, years, countries, and value groups.
+7. Additional validation using delivery-document groups.
+8. Visualization generation and interpretation.
 
 ### Delivery Timing Classification
 
 Delivery timing was calculated as:
 
-**Recorded actual delivery date − scheduled delivery date**
+**Recorded actual delivery date − Scheduled delivery date**
 
-Each record was classified as:
+- Early: Actual date before the scheduled date.
+- On time: Actual and scheduled dates match.
+- Late: Actual date after the scheduled date.
 
-- **Early:** Actual date before the scheduled date
-- **On time:** Actual and scheduled dates match
-- **Late:** Actual date after the scheduled date
+### Analytical Decisions
 
-### Additional Analysis Decisions
+- Country comparisons include destinations with at least 100 records.
+- Positive line-item values were divided into four approximately equal-sized groups.
+- Seventeen nonpositive line-item values were excluded from the value-group analysis.
+- Related records were grouped using fulfillment method and delivery-document number for additional validation.
+- Document groups are not assumed to represent independently verified physical shipments.
 
-- Country comparisons include countries with at least 100 line-item records.
-- The line-item value analysis uses four groups based on positive values.
-- Seventeen records with nonpositive line-item values were excluded from the value comparison.
-- Delivery-document numbers were examined to identify repeated line items.
+## Tools and Technologies
 
-Grouping records by fulfillment method and delivery-document number produced **7,030 document groups**. These groups are not assumed to represent unique physical shipments.
+| Technology | Purpose |
+|---|---|
+| Python 3.12 | Data analysis |
+| pandas | Data preparation and transformation |
+| NumPy | Numerical calculations |
+| Matplotlib | Data visualization |
+| Jupyter | Python code execution |
+| Quarto | Reproducible website and written report |
+| RevealJS | Narrative presentation |
+| Git and GitHub | Version control and project delivery |
 
 ## Repository Structure
 
 ```text
 DataStory_ProcurementSupplierAnalysis/
-|
-|-- README.md
-|-- _quarto.yml
-|-- .gitignore
-|
-|-- index.qmd
-|-- 01_data_exploration.qmd
-|-- presentation.qmd
-|-- presentation-theme.css
-|
-|-- data/
-|   |-- SCMS_Delivery_History_Dataset_20150929.csv
-|
-|-- figures/
-|   |-- delivery_methods.png
-|   |-- late_deliveries_over_time.png
-|   |-- country_late_delivery_rates.png
-|   |-- product_value_late_delivery.png
+│
+├── README.md
+├── _quarto.yml
+├── .gitignore
+├── index.qmd
+├── 01_data_exploration.qmd
+├── presentation.qmd
+├── presentation-theme.css
+│
+├── data/
+│   └── SCMS_Delivery_History_Dataset_20150929.csv
+│
+├── figures/
+│   ├── overall_delivery_status.png
+│   ├── delivery_methods.png
+│   ├── late_deliveries_over_time.png
+│   ├── exact_date_matches_over_time.png
+│   ├── country_late_delivery_rates.png
+│   ├── product_value_late_delivery.png
+│   └── document_group_comparison.png
+│
+└── _site/
+    ├── index.html
+    ├── 01_data_exploration.html
+    ├── presentation.html
+    └── Supporting website resources
 ```
 
-### Main Project Files
+The `_site/` directory is generated when the Quarto project is rendered.
 
-- **`index.qmd`** — Final written Data Story in article format.
-- **`01_data_exploration.qmd`** — Data preparation, calculations, validation, and visualization code.
-- **`presentation.qmd`** — Eight-minute narrative slide deck.
-- **`presentation-theme.css`** — Custom presentation styling.
-- **`_quarto.yml`** — Quarto website configuration.
-- **`figures/`** — Four saved visualizations used by the report and slides.
+## Main Project Files
+
+| File | Description |
+|---|---|
+| `index.qmd` | Final written data story in article format |
+| `01_data_exploration.qmd` | Technical appendix containing data preparation, calculations, validation, and visualization code |
+| `presentation.qmd` | Narrative RevealJS slide deck |
+| `presentation-theme.css` | Custom presentation styling |
+| `_quarto.yml` | Website configuration and navigation |
+| `data/` | Original dataset |
+| `figures/` | Seven reproducible visualizations |
+| `_site/` | Rendered HTML website and supporting resources |
 
 ## How to Reproduce the Project
 
 ### Requirements
 
-The project requires:
-
-- Python 3
+- Python 3.12 recommended
 - Quarto
-- Jupyter support for Python
+- Git
+- Jupyter
 - pandas
 - NumPy
 - Matplotlib
 - IPython
 
-Install the Python packages using:
+Install the required Python packages:
 
 ```bash
-python -m pip install pandas numpy matplotlib ipython ipykernel
+python -m pip install pandas numpy matplotlib ipython jupyter ipykernel
 ```
 
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/teju98tawade-ops/DataStory_ProcurementSupplierAnalysis.git
@@ -211,82 +246,92 @@ git clone https://github.com/teju98tawade-ops/DataStory_ProcurementSupplierAnaly
 cd DataStory_ProcurementSupplierAnalysis
 ```
 
-### 2. Check the Dataset
+### Step 2: Check the Dataset
 
-The analysis expects the following file:
+Ensure the following dataset is available:
 
 ```text
 data/SCMS_Delivery_History_Dataset_20150929.csv
 ```
 
-If the CSV is not included in the repository, obtain the dataset from the public source and place it in the `data/` folder with this filename.
+If necessary, download the dataset from the public source listed above and place it inside the `data/` directory.
 
-### 3. Reproduce the Analysis and Charts
-
-Run:
+### Step 3: Reproduce the Analysis
 
 ```bash
-quarto render 01_data_exploration.qmd --to html
+quarto render 01_data_exploration.qmd --no-execute-daemon
 ```
 
-This executes the Python analysis and generates the four visualizations in the `figures/` folder.
+This executes the analytical workflow and generates all seven visualization files.
 
-### 4. Render the Complete Project
-
-Run:
+### Step 4: Render the Complete Website
 
 ```bash
-quarto render
+quarto render --no-execute-daemon
 ```
 
-This builds the Quarto website, including the report, analysis page, and slide deck.
+This generates the written report, technical appendix, and presentation.
 
-### 5. Open the Results
+### Step 5: Open the Results
 
-After rendering, open the following generated files in a browser:
-
-| File | Description |
+| Generated file | Description |
 |---|---|
-| `_site/index.html` | Main Data Story report |
-| `_site/01_data_exploration.html` | Analysis and calculations |
+| `_site/index.html` | Final written report |
+| `_site/01_data_exploration.html` | Technical appendix and reproducible analysis |
 | `_site/presentation.html` | Narrative presentation |
 
-The presentation uses Quarto RevealJS and includes speaker notes.
+Alternatively, launch the website locally:
+
+```bash
+quarto preview --no-execute-daemon
+```
+
+## Reproducibility
+
+The project separates the narrative report from the technical analysis.
+
+The written report communicates the findings without displaying programming code. The technical appendix provides the underlying calculations, data preparation procedures, validation checks, and visualization code in collapsible code sections.
+
+All seven visualizations can be regenerated from the original dataset.
 
 ## Limitations
 
-The findings are descriptive and should be interpreted carefully.
+- Records represent product line items rather than independent physical shipments.
+- Recorded delivery-date differences do not explain the causes of delays.
+- Scheduling and data-recording practices may have changed over time.
+- Fulfillment methods and countries may differ in product mixes, routes, and order characteristics.
+- The available records for 2015 cover only part of the year.
+- The findings are descriptive and do not establish causal relationships.
 
-- The dataset contains product line items rather than independent physical shipments.
-- Differences between scheduled and actual dates do not establish the reasons for delays.
-- Scheduling and date-recording practices may have changed over time.
-- Countries and fulfillment methods may have different product mixes, routes, and order characteristics.
-- The available actual-delivery records for 2015 cover only part of the year.
-- The relationships identified in the analysis do not establish causation.
-
-The original dataset documentation also cautions against using the records to calculate definitive product- or country-level lead times.
-
-The visualizations therefore describe **recorded scheduled-versus-actual delivery-date differences**, rather than independently verified operational performance.
+The results describe recorded scheduled-versus-actual delivery-date differences rather than independently verified operational performance.
 
 ## Conclusion
 
-The analysis found an overall recorded late rate of **11.49%**, but this average hides important differences across fulfillment methods, years, countries, and line-item values.
+The overall recorded late percentage of 11.49% hides substantial differences across fulfillment methods, years, destinations, and line-item values.
 
-The central message is:
-
-**One overall percentage does not tell the complete story. Data visualization helps identify where to investigate, while additional operational evidence is needed to understand why the differences occurred.**
+The central message is that one overall percentage does not tell the complete story. Visual analysis helps identify patterns and areas for further investigation, while additional operational evidence is required to understand their causes.
 
 ## Project Deliverables
 
-This repository contains the two essential deliverables for the Visual Communication and Data Storytelling module:
+The project includes:
 
-1. **Written Data Story:** `index.qmd` — Quarto HTML report
-2. **Narrative slide deck:** `presentation.qmd` — Quarto RevealJS presentation
+1. **Written Report:** A detailed, nontechnical data story.
+2. **Presentation:** A narrative RevealJS slide deck.
+3. **Technical Appendix:** Reproducible data analysis and visualization code.
+4. **Supporting Resources:** Original dataset and seven generated visualizations.
 
-The supporting analysis and reproducible chart code are provided in `01_data_exploration.qmd`.
+## AI Assistance
+
+Generative AI was used as a supporting tool for project planning, report structuring, language refinement, and selected technical tasks.
+
+The analytical findings are based on the original dataset, with the methodology and source code documented in the technical appendix.
 
 ## Data Attribution
 
 United States Agency for International Development (USAID). (2015). *PEPFAR Supply Chain Management System (SCMS) Delivery History* [Dataset].
 
-Public dataset copy: [Supply Chain Shipment Pricing Data on Kaggle](https://www.kaggle.com/datasets/apoorvwatsky/supply-chain-shipment-pricing-data).
+Public dataset copy: [Supply Chain Shipment Pricing Data — Kaggle](https://www.kaggle.com/datasets/apoorvwatsky/supply-chain-shipment-pricing-data).
+
+---
+
+Academic project developed for the Visual Communication and Data Storytelling module at Constructor University.

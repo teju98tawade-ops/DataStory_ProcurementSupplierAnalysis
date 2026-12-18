@@ -1,0 +1,304 @@
+
+/* Refinement of the ORIGINAL SCMS RevealJS theme */
+:root {
+  --navy: #16243e;
+  --ink: #23314a;
+  --muted: #69798b;
+  --teal: #008e87;
+  --coral: #df6357;
+  --pale: #f1f6fa;
+  --line: #dbe5ec;
+}
+
+.reveal {
+  color: var(--ink);
+  font-family: "Aptos", "Segoe UI", Arial, sans-serif;
+  font-size: 27px;
+}
+
+.reveal .slides section {
+  text-align: left;
+}
+
+.reveal h2 {
+  font-family: "Aptos Display", "Segoe UI", Arial, sans-serif;
+  color: var(--navy);
+  font-size: 1.28em;
+  font-weight: 750;
+  line-height: 1.13;
+  margin: 0 0 0.16em;
+  letter-spacing: -0.024em;
+  text-transform: none;
+}
+
+.reveal h3 {
+  color: var(--navy);
+  text-transform: none;
+}
+
+.reveal p {
+  line-height: 1.25;
+  margin: 0.32em 0;
+}
+
+.reveal strong {
+  color: var(--navy);
+}
+
+.reveal .eyebrow {
+  color: var(--teal);
+  font-size: 0.52em;
+  font-weight: 800;
+  letter-spacing: 0.085em;
+  line-height: 1.45;
+  margin: 0.10em 0 0.42em;
+}
+
+.reveal .hero-statement {
+  color: var(--navy);
+  font-size: 1.20em;
+  font-weight: 700;
+  line-height: 1.22;
+  margin: 0.52em 0;
+}
+
+.reveal .question-box {
+  background: var(--pale);
+  border-left: 6px solid var(--teal);
+  border-radius: 5px 12px 12px 5px;
+  padding: 14px 22px;
+  margin-top: 20px;
+  font-size: 0.84em;
+}
+
+.reveal .question-box p {
+  margin: 0.16em 0;
+}
+
+.reveal .stat-card,
+.reveal .doc-card,
+.reveal .action-card {
+  background: #f7f9fb;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-sizing: border-box;
+  padding: 20px 17px;
+  text-align: center;
+}
+
+.reveal .stat-card {
+  min-height: 205px;
+}
+
+.reveal .stat-number {
+  display: block;
+  font-size: 1.8em;
+  font-weight: 800;
+  line-height: 1.10;
+  margin: 0.17em 0 0.10em;
+}
+
+.reveal .stat-card p {
+  font-size: 0.71em;
+  line-height: 1.38;
+}
+
+.reveal .early-card .stat-number {
+  color: #387db0;
+}
+
+.reveal .ontime-card .stat-number {
+  color: var(--teal);
+}
+
+.reveal .late-card .stat-number {
+  color: var(--coral);
+}
+
+.reveal .lead {
+  font-size: 1.05em;
+  color: var(--navy);
+  margin: 0.42em 0 0.60em;
+}
+
+.reveal .doc-card {
+  min-height: 210px;
+}
+
+.reveal .doc-number {
+  display: block;
+  font-weight: 800;
+  font-size: 1.7em;
+  color: var(--coral);
+  margin: 0.11em 0;
+}
+
+.reveal .doc-card p {
+  font-size: 0.72em;
+  line-height: 1.40;
+}
+
+.reveal .action-card {
+  min-height: 210px;
+  text-align: left;
+  padding: 19px 20px;
+}
+
+.reveal .action-number {
+  display: block;
+  font-weight: 800;
+  color: var(--teal);
+  font-size: 1.35em;
+  margin-bottom: 0.12em;
+}
+
+.reveal .action-card p {
+  font-size: 0.74em;
+  line-height: 1.35;
+}
+
+.reveal .action-card strong {
+  font-size: 1.10em;
+}
+
+/* Original chart images remain unchanged */
+.reveal img.chart-image {
+  display: block;
+  height: 396px;
+  width: auto;
+  max-height: 54vh;
+  max-width: 100%;
+  object-fit: contain;
+  margin: 0 auto 6px;
+  border-radius: 6px;
+}
+
+/* Two compact information points below each chart */
+.reveal .fact-strip {
+  background: #f7f9fb;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  margin: 4px 0 7px;
+  padding: 8px 11px;
+  font-size: 0.64em;
+}
+
+.reveal .fact-strip ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.reveal .fact-strip li {
+  margin: 0;
+  line-height: 1.24;
+}
+
+.reveal .fact-strip li::before {
+  content: "• ";
+  color: var(--teal);
+  font-weight: bold;
+}
+
+.reveal .insight {
+  border-top: 2px solid var(--teal);
+  background: var(--pale);
+  color: var(--navy);
+  padding: 9px 14px;
+  border-radius: 0 0 9px 9px;
+  font-size: 0.70em;
+  line-height: 1.22;
+  margin-top: 5px;
+}
+
+.reveal .insight p {
+  margin: 0.06em 0;
+}
+
+.reveal .smallnote {
+  font-size: 0.51em;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.reveal .closing-statement {
+  font-size: 1.20em;
+  line-height: 1.24;
+  color: var(--navy);
+  margin: 0.65em 0 0.45em;
+}
+
+.reveal .closing-points {
+  font-size: 0.77em;
+  line-height: 1.26;
+}
+
+.reveal .closing-points ul {
+  margin: 0.3em 0 0.45em 1.1em;
+}
+
+.reveal .closing-points li {
+  margin: 0.35em 0;
+}
+
+.reveal .closing-bottom {
+  padding: 12px 17px;
+  color: var(--teal);
+  border-left: 5px solid var(--teal);
+  margin-top: 0.65em;
+  font-size: 0.91em;
+}
+
+.reveal .slide-number {
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.reveal .progress {
+  color: var(--teal);
+  height: 4px;
+}
+
+/* Original title-slide design, with moderate heading size */
+.reveal #title-slide {
+  background: linear-gradient(
+    128deg,
+    #14233b 0%,
+    #213b57 73%,
+    #0b817c 100%
+  );
+  border-radius: 22px;
+  box-sizing: border-box;
+  color: white;
+  padding: 72px 70px;
+  min-height: 610px;
+}
+
+.reveal #title-slide h1 {
+  color: white;
+  font-family: "Aptos Display", "Segoe UI", Arial, sans-serif;
+  font-size: 1.72em;
+  font-weight: 800;
+  line-height: 1.09;
+  letter-spacing: -0.035em;
+  text-align: left;
+  text-transform: none;
+  margin: 0 0 0.40em;
+}
+
+.reveal #title-slide .subtitle {
+  color: #d6e7ed;
+  font-size: 0.85em;
+  text-align: left;
+  margin-bottom: 1.6em;
+}
+
+.reveal #title-slide .author {
+  color: white;
+  font-size: 0.78em;
+  text-align: left;
+  font-weight: 700;
+}

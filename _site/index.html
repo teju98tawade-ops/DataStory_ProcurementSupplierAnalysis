@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Tejaswini Patil">
+
+<title>When Medical Deliveries Miss the Schedule – SCMS Delivery Performance</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-196b67109e6933cea38d07b6574d6f21.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">SCMS Delivery Performance</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Written Report</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./01_data_exploration.html"> 
+<span class="menu-text">Technical Appendix</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./presentation.html"> 
+<span class="menu-text">Presentation</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">In this story</h2>
+   
+  <ul class="collapse">
+  <li><a href="#a-schedule-is-only-useful-if-it-can-be-relied-on" id="toc-a-schedule-is-only-useful-if-it-can-be-relied-on" class="nav-link active" data-scroll-target="#a-schedule-is-only-useful-if-it-can-be-relied-on">A schedule is only useful if it can be relied on</a></li>
+  <li><a href="#nearly-nine-out-of-ten-records-were-on-or-before-schedule" id="toc-nearly-nine-out-of-ten-records-were-on-or-before-schedule" class="nav-link" data-scroll-target="#nearly-nine-out-of-ten-records-were-on-or-before-schedule">Nearly nine out of ten records were on or before schedule</a></li>
+  <li><a href="#rdc-had-more-than-three-times-the-recorded-late-rate" id="toc-rdc-had-more-than-three-times-the-recorded-late-rate" class="nav-link" data-scroll-target="#rdc-had-more-than-three-times-the-recorded-late-rate">RDC had more than three times the recorded late rate</a></li>
+  <li><a href="#the-gap-became-more-visible-after-2009" id="toc-the-gap-became-more-visible-after-2009" class="nav-link" data-scroll-target="#the-gap-became-more-visible-after-2009">The gap became more visible after 2009</a></li>
+  <li><a href="#higher-recorded-late-rates-were-concentrated-in-some-destinations" id="toc-higher-recorded-late-rates-were-concentrated-in-some-destinations" class="nav-link" data-scroll-target="#higher-recorded-late-rates-were-concentrated-in-some-destinations">Higher recorded late rates were concentrated in some destinations</a></li>
+  <li><a href="#late-records-became-more-common-as-line-item-value-increased" id="toc-late-records-became-more-common-as-line-item-value-increased" class="nav-link" data-scroll-target="#late-records-became-more-common-as-line-item-value-increased">Late records became more common as line-item value increased</a></li>
+  <li><a href="#the-main-difference-remains-after-grouping-related-records" id="toc-the-main-difference-remains-after-grouping-related-records" class="nav-link" data-scroll-target="#the-main-difference-remains-after-grouping-related-records">The main difference remains after grouping related records</a></li>
+  <li><a href="#where-managers-could-investigate-first" id="toc-where-managers-could-investigate-first" class="nav-link" data-scroll-target="#where-managers-could-investigate-first">Where managers could investigate first</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#data-source-and-reproducibility" id="toc-data-source-and-reproducibility" class="nav-link" data-scroll-target="#data-source-and-reproducibility">Data source and reproducibility</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">When Medical Deliveries Miss the Schedule</h1>
+<p class="subtitle lead">What ten years of SCMS delivery records reveal about fulfillment methods, destinations and line-item values</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Tejaswini Patil </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="a-schedule-is-only-useful-if-it-can-be-relied-on" class="level2">
+<h2 class="anchored" data-anchor-id="a-schedule-is-only-useful-if-it-can-be-relied-on">A schedule is only useful if it can be relied on</h2>
+<p>Imagine a healthcare team planning its supplies for the coming weeks. The delivery schedule says that a batch of medical products will arrive on a particular date. If the actual date differs from the schedule, the team may need to adjust its plans. Procurement staff and logistics managers face a similar problem: they need to know what to expect, and where to investigate when the records suggest that something is not going according to plan.</p>
+<p>A delivery that arrives before its scheduled date is not necessarily a problem, and a recorded late date does not necessarily mean that a patient went without treatment. The dataset does not contain evidence about patient outcomes or actual stock availability. This story is about the quality and usefulness of the delivery-timing information itself.</p>
+<p>This story draws on <strong>10,324 product line-item records</strong> from the PEPFAR Supply Chain Management System (SCMS) Delivery History Dataset, originally provided by USAID. The file contains 33 columns, including destination country, fulfillment method, scheduled and actual delivery dates, and line-item value. The recorded actual delivery dates span 2006–2015, with 2015 covering only part of the year.</p>
+<section id="the-question-behind-the-story" class="level3">
+<h3 class="anchored" data-anchor-id="the-question-behind-the-story">The question behind the story</h3>
+<p><strong>How did recorded delivery timing differ across fulfillment methods, years, destination countries, and line-item values between 2006 and 2015?</strong></p>
+</section>
+<section id="who-this-story-is-for" class="level3">
+<h3 class="anchored" data-anchor-id="who-this-story-is-for">Who this story is for</h3>
+<p>This Data Story is intended for <strong>supply chain managers, procurement professionals, and logistics analysts</strong> who want to identify patterns worth investigating in historical delivery records.</p>
+<p>Our goal is not to prove why deliveries were late or to calculate definitive operational lead times. Instead, we use data visualizations to describe differences between scheduled and recorded actual delivery dates and raise useful questions.</p>
+</section>
+</section>
+<section id="nearly-nine-out-of-ten-records-were-on-or-before-schedule" class="level2">
+<h2 class="anchored" data-anchor-id="nearly-nine-out-of-ten-records-were-on-or-before-schedule">Nearly nine out of ten records were on or before schedule</h2>
+<div id="fig-overall" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-overall-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/overall_delivery_status.png" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-overall-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Overall distribution of recorded delivery timing: 2,814 early, 6,324 exactly on schedule, and 1,186 late.
+</figcaption>
+</figure>
+</div>
+<p>Of the 10,324 records, <strong>9,138 (88.51%)</strong> were recorded on or before schedule. The remaining <strong>1,186 (11.49%)</strong> were late. At first glance, the numbers may suggest that late records were relatively uncommon. However, the rate combines two very different fulfillment methods.</p>
+<p>The three categories are deliberately kept separate. Combining early and exactly-on-schedule records is useful for answering whether a scheduled date was exceeded, but it would hide the unusually large number of exact date matches. This becomes important later in the story.</p>
+<p>These percentages refer to <strong>product line-item records, not independent shipments</strong>.</p>
+<p>For this analysis, a record is classified as <strong>early</strong> if its actual delivery date precedes its scheduled date, <strong>on time</strong> if both dates are identical, and <strong>late</strong> if its actual date is later. These labels describe the dataset’s recorded dates, not an independently verified measure of physical delivery reliability.</p>
+</section>
+<section id="rdc-had-more-than-three-times-the-recorded-late-rate" class="level2">
+<h2 class="anchored" data-anchor-id="rdc-had-more-than-three-times-the-recorded-late-rate">RDC had more than three times the recorded late rate</h2>
+<p>Our first finding concerns the difference between Direct Drop and RDC fulfillment.</p>
+<p>Direct Drop refers to direct fulfillment to the destination, while RDC fulfillment involves a regional distribution center.</p>
+<p>The dataset contains <strong>4,920 Direct Drop line-item records</strong> and <strong>5,404 RDC line-item records</strong>.</p>
+<p><strong>RDC had a recorded late rate of 17.15%, compared with 5.26% for Direct Drop.</strong></p>
+<p>The methods also differed in their percentage of records with exactly matching scheduled and actual dates:</p>
+<ul>
+<li>Direct Drop: <strong>86.50%</strong></li>
+<li>RDC: <strong>38.27%</strong></li>
+</ul>
+<div id="fig-methods" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/delivery_methods.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Delivery status percentages for Direct Drop and RDC fulfillment
+</figcaption>
+</figure>
+</div>
+<p>The gap was <strong>11.89 percentage points</strong> (17.15% minus 5.26%). This is a meaningful difference in the records: Direct Drop had 259 late items out of 4,920, while RDC had 927 late items out of 5,404. RDC accounted for about 52.3% of all line items but 78.2% of the late line items. The larger count of RDC records alone cannot explain this gap.</p>
+<p>The chart also shows that RDC had a larger early share (44.58%) than Direct Drop (8.23%). This means it would be misleading to describe every RDC record as less reliable. RDC records were more frequently recorded both before and after schedule, whereas Direct Drop had a larger concentration of identical dates. A comparison based only on whether the date was late would miss this important detail.</p>
+<p>However, this does not automatically mean that Direct Drop is the better fulfillment method. The methods may differ in their countries, products, scheduling practices, and data-recording procedures.</p>
+<p>To understand the comparison better, we next examine how the patterns changed over time.</p>
+</section>
+<section id="the-gap-became-more-visible-after-2009" class="level2">
+<h2 class="anchored" data-anchor-id="the-gap-became-more-visible-after-2009">The gap became more visible after 2009</h2>
+<p>Yearly results reveal an important detail hidden by the overall percentages.</p>
+<p>Before 2010, RDC had relatively low recorded late percentages in several years. After 2009, its recorded late rates were substantially higher in several years.</p>
+<p>For example, in <strong>2014</strong>:</p>
+<ul>
+<li><strong>RDC: 37.37%</strong> of line-item records were late.</li>
+<li><strong>Direct Drop: 1.99%</strong> of line-item records were late.</li>
+</ul>
+<div id="fig-trends" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-trends-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/late_deliveries_over_time.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-trends-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Recorded late rates by actual delivery year and fulfillment method, 2007–2015. The 2006 observations are omitted because only one RDC record was available.
+</figcaption>
+</figure>
+</div>
+<p>The difference between fulfillment methods was not constant. In 2008, both methods had recorded late rates of about 1.4%. In 2011, RDC reached 36.20%, compared with 12.08% for Direct Drop. In 2012, the RDC rate fell to 10.34% before rising again. This is not a simple upward trend, and the overall RDC rate of 17.15% should not be interpreted as representative of every year.</p>
+<p>In 2014, the difference was 35.38 percentage points. The comparison is based on 669 RDC records and 904 Direct Drop records. These denominators show that the 2014 gap was not based on only a few observations.</p>
+<p>There was also a major shift in the share of RDC records with identical scheduled and actual delivery dates: <strong>95.82% in 2008</strong> compared with <strong>6.29% in 2010</strong>.</p>
+<div id="fig-exact" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-exact-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/exact_date_matches_over_time.png" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-exact-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Share of line-item records with identical scheduled and actual delivery dates by method and year.
+</figcaption>
+</figure>
+</div>
+<p>The exact-match chart provides an important additional clue. While Direct Drop continued to have high exact-match percentages in most later years, the RDC share dropped abruptly. This change affects how the late-rate comparison should be interpreted.</p>
+<p><strong>Did delivery operations change, or did scheduling and date-recording practices change?</strong></p>
+<p>The dataset does not establish the answer. The observed trend should not be treated as proof of worsening operational performance.</p>
+<p><strong>Year coverage note:</strong> The latest recorded actual delivery date in the analyzed file is <strong>14 September 2015</strong>. Therefore, the figures for 2015 represent only the available part of that year, not a complete calendar year.</p>
+</section>
+<section id="higher-recorded-late-rates-were-concentrated-in-some-destinations" class="level2">
+<h2 class="anchored" data-anchor-id="higher-recorded-late-rates-were-concentrated-in-some-destinations">Higher recorded late rates were concentrated in some destinations</h2>
+<p>Recorded delivery timing also differed across destination countries.</p>
+<p>The dataset includes <strong>43 countries</strong>, but their numbers of line-item records differ considerably.</p>
+<p>To avoid ranking countries on very small numbers of records, we restricted this comparison to countries with at least <strong>100 line-item records</strong>. Sixteen countries met this threshold, accounting for <strong>9,667 records</strong>, or approximately 93.6% of all line items. The visual shows the ten eligible countries with the highest recorded late percentages. The threshold is a practical reporting choice, not a statistical test; it reduces the influence of very small groups.</p>
+<p>Among these countries, <strong>Congo, DRC had the highest recorded late percentage at 24.92%</strong>, followed by:</p>
+<ul>
+<li>Mozambique: <strong>18.38%</strong></li>
+<li>Zambia: <strong>15.81%</strong></li>
+<li>Zimbabwe: <strong>14.31%</strong></li>
+</ul>
+<div id="fig-countries" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-countries-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/country_late_delivery_rates.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-countries-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Countries with the highest recorded late percentages among those with at least 100 records
+</figcaption>
+</figure>
+</div>
+<section id="why-percentages-matter" class="level3">
+<h3 class="anchored" data-anchor-id="why-percentages-matter">Why percentages matter</h3>
+<p>A country with more records may naturally have a larger number of late records.</p>
+<p>For example, Nigeria had <strong>142 late line-item records</strong>, compared with <strong>83 for Congo, DRC</strong>. However, Nigeria’s recorded late percentage was <strong>11.89%</strong>, whereas Congo, DRC had <strong>24.92%</strong>.</p>
+<p>Comparing percentages is more informative than comparing counts alone. The country chart labels each denominator beside its country name so readers can judge the scale of the comparison. The Democratic Republic of the Congo (listed as Congo, DRC in the data) had 333 records, and Nigeria had 1,194. Each percentage answers the same question: of the line items recorded for that country, what share exceeded their scheduled date?</p>
+<p>The count and the rate serve different purposes. A manager deciding where to review the largest number of individual late records might focus on Nigeria; a manager looking for a relatively high frequency of late records might start with Congo, DRC. Neither decision should be made without considering the context of the deliveries.</p>
+<p>Even so, these country-level percentages may reflect different fulfillment methods, delivery years, products, and recording practices.</p>
+<p><strong>They identify patterns in the recorded dates, not a verified ranking of countries’ supply chain performance.</strong> The dataset provider specifically cautions against using these records to determine definitive lead times by product or country; see the source notes below.</p>
+</section>
+</section>
+<section id="late-records-became-more-common-as-line-item-value-increased" class="level2">
+<h2 class="anchored" data-anchor-id="late-records-became-more-common-as-line-item-value-increased">Late records became more common as line-item value increased</h2>
+<p>The fourth analysis explores whether recorded delivery timing differed by line-item value.</p>
+<p><strong>Line-item value</strong> means the total value recorded for a product line item in US dollars. It is not necessarily the price of one individual product.</p>
+<p>We divided the <strong>10,307 positive-value records</strong> into four approximately equal-sized groups, using value boundaries calculated across both fulfillment methods. This makes the categories comparable: each group contains about 2,577 line items, rather than an equal range of dollar values. The boundaries are shown below. Values are in US dollars and rounded for display.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Value group</th>
+<th>Approximate boundaries (USD)</th>
+<th style="text-align: right;">Records</th>
+<th style="text-align: right;">Late rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lowest 25%</td>
+<td>Up to $4,392.59</td>
+<td style="text-align: right;">2,577</td>
+<td style="text-align: right;">6.79%</td>
+</tr>
+<tr class="even">
+<td>Lower-middle 25%</td>
+<td>Above $4,392.59 to $30,612.50</td>
+<td style="text-align: right;">2,577</td>
+<td style="text-align: right;">10.17%</td>
+</tr>
+<tr class="odd">
+<td>Upper-middle 25%</td>
+<td>Above $30,612.50 to $166,739.98</td>
+<td style="text-align: right;">2,576</td>
+<td style="text-align: right;">12.42%</td>
+</tr>
+<tr class="even">
+<td>Highest 25%</td>
+<td>Above $166,739.98</td>
+<td style="text-align: right;">2,577</td>
+<td style="text-align: right;">16.61%</td>
+</tr>
+</tbody>
+</table>
+<p>The calculations use the unrounded quartile boundaries.</p>
+<p>Across both methods, the recorded late percentage increased from <strong>6.79% in the lowest-value group</strong> to <strong>16.61% in the highest-value group</strong>.</p>
+<p>To explore this pattern further, we also compared value groups separately for Direct Drop and RDC.</p>
+<div id="fig-values" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/product_value_late_delivery.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Recorded late percentages by line-item value group and fulfillment method
+</figcaption>
+</figure>
+</div>
+<p>For <strong>Direct Drop</strong>, recorded late percentages increased from <strong>1.66%</strong> in the lowest-value group to <strong>12.97%</strong> in the highest-value group.</p>
+<p>For <strong>RDC</strong>, they increased from <strong>14.77%</strong> to <strong>19.26%</strong>.</p>
+<p>The increase was more pronounced for Direct Drop. Its recorded late rate rose by 11.31 percentage points between the lowest and highest groups, compared with 4.49 points for RDC. The combined rate increased by 9.82 points. The middle groups also had rates between the two extremes, so the pattern is not solely a comparison of the highest and lowest groups.</p>
+<p>For procurement teams, the distinction between line-item value and unit price is important. A high-value line item may represent a large quantity of a low-cost product, rather than a single expensive medical product.</p>
+<p>The chart does not establish the amount of financial loss or delay-related cost; those measures are not available in the analysis.</p>
+<p>This indicates an <strong>association</strong> between line-item value and the recorded late status; it does not show that more expensive line items caused delays.</p>
+<p>Product types, quantities, destinations, years, and other order characteristics may differ across the groups.</p>
+</section>
+<section id="the-main-difference-remains-after-grouping-related-records" class="level2">
+<h2 class="anchored" data-anchor-id="the-main-difference-remains-after-grouping-related-records">The main difference remains after grouping related records</h2>
+<p>A key methodological limitation is that the dataset contains <strong>product line-item records</strong>, rather than one independent row per physical shipment.</p>
+<p>Several line items can share the same delivery-document number. To check whether this changes the broad comparison, we grouped records by <strong>fulfillment method and delivery-document number</strong>.</p>
+<p>This produced <strong>7,030 method-and-document groups</strong> from the 10,324 line-item records.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Delivery method</th>
+<th style="text-align: right;">Document groups</th>
+<th style="text-align: right;">Groups with at least one late item</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Direct Drop</td>
+<td style="text-align: right;">3,590</td>
+<td style="text-align: right;">6.94%</td>
+</tr>
+<tr class="even">
+<td>RDC</td>
+<td style="text-align: right;">3,440</td>
+<td style="text-align: right;">16.16%</td>
+</tr>
+</tbody>
+</table>
+<div id="fig-docs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-docs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/document_group_comparison.png" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-docs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Comparison of line-item late rates and document groups with at least one late item, by fulfillment method.
+</figcaption>
+</figure>
+</div>
+<p>The grouped results show a similar overall difference: RDC document groups were more likely to contain at least one late line item. There were 249 such groups for Direct Drop and 556 for RDC.</p>
+<p>The gap between methods narrowed from 11.89 points for line items to 9.22 points for document groups, but it did not disappear.</p>
+<p>This supplementary check addresses a concern about counting related rows repeatedly. It does not create a new shipment-level measure. A group with multiple products has more opportunities to contain at least one late item than a group with one product, so the two measures answer different questions.</p>
+<p>However, a document group with a late line item does not necessarily represent an entirely late physical shipment. Document numbers should <strong>not</strong> automatically be treated as unique shipment identifiers.</p>
+</section>
+<section id="where-managers-could-investigate-first" class="level2">
+<h2 class="anchored" data-anchor-id="where-managers-could-investigate-first">Where managers could investigate first</h2>
+<p>These descriptive results suggest several useful directions for further investigation.</p>
+<section id="first-examine-the-delivery-process" class="level3">
+<h3 class="anchored" data-anchor-id="first-examine-the-delivery-process">First, examine the delivery process</h3>
+<p>Because recorded timing differs between Direct Drop and RDC, managers could review how scheduled and actual dates are established and entered for both methods.</p>
+<p>For example, is the scheduled date the original commitment or a date revised during the delivery process? Does the actual date represent receipt by the intended customer or an earlier administrative event?</p>
+<p>A shared definition should be agreed before using late rates to judge a process.</p>
+</section>
+<section id="second-investigate-changes-over-time" class="level3">
+<h3 class="anchored" data-anchor-id="second-investigate-changes-over-time">Second, investigate changes over time</h3>
+<p>The shift in RDC late rates after 2009 deserves attention, especially when considered alongside the sharp decrease in exact date matches.</p>
+<p>Where historical system records are available, managers could check whether scheduling rules, data entry, or reporting systems changed around 2010.</p>
+<p>This is a proposed validation step, not a claim that any particular system change occurred.</p>
+</section>
+<section id="third-review-destinations-with-higher-recorded-late-percentages" class="level3">
+<h3 class="anchored" data-anchor-id="third-review-destinations-with-higher-recorded-late-percentages">Third, review destinations with higher recorded late percentages</h3>
+<p>The country comparison can help prioritize deeper analyses, provided that differences in routes, products, years, and methods are taken into account.</p>
+<p>A useful next step is to compare similar deliveries within the same method and year rather than to use an unadjusted country ranking as a performance target.</p>
+</section>
+<section id="fourth-examine-higher-value-line-items" class="level3">
+<h3 class="anchored" data-anchor-id="fourth-examine-higher-value-line-items">Fourth, examine higher-value line items</h3>
+<p>Managers could investigate whether product types, quantities, destinations, or order characteristics explain why the higher-value groups had more recorded late items.</p>
+<p>After validating the date fields, they could monitor high-value records with recurring timing differences. The aim would be to improve planning and follow-up, not to assume that higher prices cause delays.</p>
+<p><strong>These are questions for further investigation, not confirmed causes of delays or definitive performance rankings.</strong></p>
+</section>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<p>Several limitations are important when interpreting these findings.</p>
+<section id="line-item-records-are-not-independent-shipments" class="level3">
+<h3 class="anchored" data-anchor-id="line-item-records-are-not-independent-shipments">Line-item records are not independent shipments</h3>
+<p>Multiple rows can belong to the same delivery document. The percentages primarily describe product line-item records and document groups, not independent physical deliveries.</p>
+</section>
+<section id="recorded-dates-do-not-explain-the-cause-of-a-difference" class="level3">
+<h3 class="anchored" data-anchor-id="recorded-dates-do-not-explain-the-cause-of-a-difference">Recorded dates do not explain the cause of a difference</h3>
+<p>The data contain scheduled and actual delivery dates, but do not establish why those dates differ. These comparisons are not independently verified measures of physical delivery reliability.</p>
+</section>
+<section id="date-recording-practices-may-have-changed" class="level3">
+<h3 class="anchored" data-anchor-id="date-recording-practices-may-have-changed">Date-recording practices may have changed</h3>
+<p>The sharp decline in exact date matches for RDC around 2010 complicates comparisons across years.</p>
+</section>
+<section id="some-recorded-date-differences-are-unusually-large" class="level3">
+<h3 class="anchored" data-anchor-id="some-recorded-date-differences-are-unusually-large">Some recorded date differences are unusually large</h3>
+<p>The calculated differences range from <strong>372 days before schedule to 192 days after schedule</strong>. These observations were retained, but their underlying causes have not been verified.</p>
+</section>
+<section id="delivery-methods-countries-and-value-groups-may-not-be-comparable" class="level3">
+<h3 class="anchored" data-anchor-id="delivery-methods-countries-and-value-groups-may-not-be-comparable">Delivery methods, countries, and value groups may not be comparable</h3>
+<p>They may differ in their products, routes, years, quantities, and order characteristics. The source documentation explicitly cautions against treating these data as definitive lead-time estimates by product or country.</p>
+</section>
+<section id="the-2015-data-are-incomplete" class="level3">
+<h3 class="anchored" data-anchor-id="the-2015-data-are-incomplete">The 2015 data are incomplete</h3>
+<p>The latest recorded actual delivery date is <strong>14 September 2015</strong>, so the 2015 yearly percentage is based on a partial year.</p>
+</section>
+<section id="the-product-value-analysis-excludes-nonpositive-values" class="level3">
+<h3 class="anchored" data-anchor-id="the-product-value-analysis-excludes-nonpositive-values">The product-value analysis excludes nonpositive values</h3>
+<p><strong>17 line-item records</strong> had values equal to or below zero. The four value groups were calculated using the remaining positive-value records.</p>
+</section>
+<section id="the-findings-are-descriptive" class="level3">
+<h3 class="anchored" data-anchor-id="the-findings-are-descriptive">The findings are descriptive</h3>
+<p>The patterns identify associations and questions for further analysis. They do <strong>not</strong> establish causal relationships or operational performance differences.</p>
+</section>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>The overall late rate of 11.49% masks important differences. The four comparisons show why a single number is insufficient for understanding historical medical delivery records.</p>
+<ul>
+<li><strong>Fulfillment method:</strong> 17.15% of RDC line items were recorded late, compared with 5.26% of Direct Drop line items.</li>
+<li><strong>Year:</strong> The late-rate gap changed over time, and the change in RDC exact date matches around 2010 calls for further validation.</li>
+<li><strong>Destination country:</strong> Congo, DRC had the highest recorded late percentage among countries with at least 100 line-item records.</li>
+<li><strong>Line-item value:</strong> Higher-value groups were more frequently recorded as late, particularly for Direct Drop.</li>
+</ul>
+<p>For managers, the first priority is to validate the delivery-date records and compare similar deliveries before making operational decisions.</p>
+<p><strong>The central lesson is that visualization can identify where to look more closely, but additional operational evidence is needed to understand why the recorded differences occurred.</strong></p>
+</section>
+<section id="data-source-and-reproducibility" class="level2">
+<h2 class="anchored" data-anchor-id="data-source-and-reproducibility">Data source and reproducibility</h2>
+<p><strong>Dataset:</strong> PEPFAR Supply Chain Management System (SCMS) Delivery History; CSV file dated September 29, 2015.</p>
+<p><strong>Original data provider:</strong> United States Agency for International Development (USAID).</p>
+<p><strong>Source file analyzed:</strong> <code>SCMS_Delivery_History_Dataset_20150929.csv</code></p>
+<p><strong>Time period represented:</strong> 2006–2015 (2015 is partial based on actual delivery dates).</p>
+<p><strong>Public dataset copy:</strong> <a href="https://www.kaggle.com/datasets/apoorvwatsky/supply-chain-shipment-pricing-data">Supply Chain Shipment Pricing Data, hosted on Kaggle by Apoorv Patne</a>.</p>
+<p><strong>Original provider’s historical listing:</strong> <a href="https://www.usaid.gov/data/dataset/0162a542-4f2e-4fe2-ad5d-8f6ed2344056">USAID dataset reference</a> (the original webpage may no longer be accessible).</p>
+<p><strong>Additional dataset description:</strong> <a href="https://datasets.ai/datasets/pepfar-supply-chain-management-system-scms-delivery-history">PEPFAR SCMS Delivery History catalog record</a>.</p>
+<p><strong>Analysis tools:</strong> Python, pandas, NumPy, Matplotlib, and Quarto. The <a href="./01_data_exploration.html">Technical Appendix</a> contains the complete data preparation, calculations and chart-generation code. Readers who prefer a shorter version can also view the <a href="./presentation.html">presentation</a>.</p>
+<p><strong>Delivery timing measure:</strong> Recorded actual delivery date minus scheduled delivery date, measured in calendar days.</p>
+<p><strong>Delivery classification:</strong> Early (actual date before scheduled date), on time (dates match), or late (actual date after scheduled date).</p>
+<p><strong>Unit of analysis:</strong> Product line-item records, supplemented by groups based on fulfillment method and delivery-document number.</p>
+<p><strong>Country comparison:</strong> Countries with at least 100 line-item records.</p>
+<p><strong>Product-value comparison:</strong> Four groups based on positive line-item values; nonpositive values excluded.</p>
+<p><strong>Interpretation warning:</strong> The dataset documentation cautions that it should not be used to determine definitive product- or country-level lead times because an order may have different delivery dates, origins, and other characteristics.</p>
+<p>Accordingly, this Data Story compares <strong>recorded scheduled-versus-actual date differences</strong>. It does not claim to measure actual transit time, verify operational delivery performance, or identify causes of delays.</p>
+<section id="dataset-reference" class="level3">
+<h3 class="anchored" data-anchor-id="dataset-reference">Dataset reference</h3>
+<p>United States Agency for International Development (USAID). (2015). <em>PEPFAR Supply Chain Management System (SCMS) Delivery History</em> [Dataset; file dated September 29, 2015]. Public copy distributed as <em>Supply Chain Shipment Pricing Data</em> on Kaggle by Apoorv Patne. <a href="https://www.kaggle.com/datasets/apoorvwatsky/supply-chain-shipment-pricing-data">Dataset access page</a>.</p>
+</section>
+<section id="ai-assistance" class="level3">
+<h3 class="anchored" data-anchor-id="ai-assistance">AI Assistance</h3>
+<p>Generative AI was used as a supporting tool for project planning, report structuring, language refinement, and selected technical tasks. All analytical findings are based on the original dataset, with the methodology and source code documented in the technical appendix to ensure transparency and reproducibility.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>SCMS Delivery History Dataset (2006–2015) | Visual Communication and Data Storytelling | Constructor University</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -205,88 +205,48 @@ I also checked whether late rates were related to line-item value. I divided pos
 About 7 percent were late in the lowest-value group, compared with about 17 percent in the highest. The increase was especially noticeable for Direct Drop.
 
 But higher value is not a proven cause. These records may differ in product type, quantity or destination. It's a relationship worth investigating.
+
+Now I'll summarize the main findings and what they mean for supply chain managers.
 :::
 
-## Data Validation: Line Items and Delivery Documents
+## What Our Findings Mean and What Comes Next
 
 ::: {.eyebrow}
-IMPORTANT DATA CHECK
-:::
-
-::: {.lead}
-**10,324** product line items → **7,030** method-and-document groups
-:::
-
-::: {.columns}
-
-::: {.column width="50%"}
-::: {.doc-card}
-[6.94%]{.doc-number}
-
-**Direct Drop**
-
-249 of 3,590 groups had at least one late item
-:::
-:::
-
-::: {.column width="50%"}
-::: {.doc-card}
-[16.16%]{.doc-number}
-
-**Regional Distribution Center (RDC)**
-
-556 of 3,440 groups had at least one late item
-:::
-:::
-
-:::
-
-::: {.insight}
-**The broad difference remained** even after grouping records by delivery-document number.
-:::
-
-::: {.smallnote}
-These groups are not verified unique physical shipments.
-:::
-
-::: {.notes}
-Before making recommendations, I checked what one record represents. These 10,324 rows are product line items, not necessarily separate shipments. One delivery document can include several products.
-
-So I grouped records by delivery method and document number, giving 7,030 groups. About 7 percent of Direct Drop groups, and 16 percent of RDC groups, had at least one late item.
-
-The broad difference remained. However, the document groups are not verified physical shipments, so we must not present them as shipment-level performance.
-:::
-
-## Key Findings and Recommendations
-
-::: {.eyebrow}
-EXECUTIVE CONCLUSION · FROM FINDINGS TO ACTION
+KEY FINDINGS · LIMITATIONS · NEXT STEPS
 :::
 
 ::: {.closing-points}
 
-- **What we found:** 11.5% of line-item records were late overall. The recorded late rate was 17.2% for Regional Distribution Center (RDC) and 5.3% for Direct Drop. Rates also differed by year, destination and value.
+- **Main finding:** 11.5% of records were late overall. RDC had a higher late rate (17.2%) than Direct Drop (5.3%).
 
-- **What needs improvement:** More consistent delivery-date recording, reliable scheduling information, and closer attention to groups with higher recorded late rates.
+- **Other patterns:** Higher late rates in certain countries and higher-value product records. Rates also changed over time.
 
-- **How we can improve:** Use clear date definitions and compare similar products, destinations and delivery routes before changing operations.
+- **Limitations:** Historical data (2006–2015); product records are not necessarily shipments; causes of delays remain unknown.
 
-- **What to do next:** Review the unusual RDC date patterns around 2010, investigate recurring differences, and monitor the results using the same measures.
+- **Next steps:** Investigate the differences, identify possible solutions, test improvements, and monitor results.
 
 :::
 
 ::: {.closing-bottom}
-**Expected value:** More reliable delivery information, better planning, and more informed supply chain decisions.
+**Goal:** More reliable medical deliveries and better supply chain planning.
 :::
 
 ::: {.smallnote}
-Source: United States Agency for International Development (USAID), Supply Chain Management System (SCMS) Delivery History Dataset (2006–2015).
+Source: USAID, Supply Chain Management System (SCMS) Delivery History Dataset, 2006–2015.
 :::
 
 ::: {.notes}
-To conclude, the overall late rate was around 11.5 percent. But one delivery method, RDC, had a late rate of about 17 percent, versus about 5 percent for Direct Drop. We also found differences across years, countries and line-item values.
+To conclude, 11.5 percent of product records were late overall.
 
-For managers, the priorities are clearer delivery-date records and better understanding of where late rates are higher. I would start by checking the unusual RDC patterns around 2010, then compare similar deliveries and track the same measures consistently.
+RDC had a higher late percentage than Direct Drop.
 
-These are recommended steps to investigate possible improvements, not proven explanations for the delays. The expected benefit is more trustworthy information and better delivery planning. Thank you. 
+We also found higher late rates in certain countries and among higher-value product records. These percentages changed over time.
+
+However, our dataset is historical, and we cannot identify the exact causes of delays.
+
+The next step is to investigate these differences, find possible solutions, and test whether they improve delivery performance.
+
+The goal is more reliable medical deliveries and better supply chain planning.
+
+Thank you.
 :::

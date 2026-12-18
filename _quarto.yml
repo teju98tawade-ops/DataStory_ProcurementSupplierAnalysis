@@ -1,4 +1,3 @@
-
 project:
   type: website
 
@@ -10,17 +9,19 @@ website:
     foreground: "#FFFFFF"
 
     left:
-      - text: "Data Story"
+      - text: "Written Report"
         href: index.qmd
 
-      - text: "Data Exploration"
+      - text: "Technical Appendix"
         href: 01_data_exploration.qmd
 
       - text: "Presentation"
         href: presentation.qmd
 
   page-footer:
-    center: "SCMS Delivery History Dataset (2006–2015) | Visual Communication and Data Storytelling"
+    center: "SCMS Delivery History Dataset (2006–2015) | Visual Communication and Data Storytelling | Constructor University"
+    background: "#172033"
+    foreground: "#FFFFFF"
 
 format:
   html:

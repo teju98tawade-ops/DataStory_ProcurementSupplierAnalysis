@@ -1,67 +1,52 @@
-
 ---
 title: "When Medical Deliveries Miss the Schedule"
-subtitle: "A Data Story from the SCMS Delivery History Dataset, 2006–2015"
+subtitle: "What ten years of SCMS delivery records reveal about fulfillment methods, destinations and line-item values"
 author: "Tejaswini Patil"
+lang: en
 format:
   html:
     toc: true
     toc-depth: 2
+    toc-title: "In this story"
     number-sections: false
     code-fold: false
     fig-align: center
+    code-tools: false
+execute:
+  echo: false
 ---
 
-## Why Delivery Timing Matters
+## A schedule is only useful if it can be relied on
 
-Reliable delivery schedules are important in medical supply chains. Healthcare programs, procurement teams, and logistics managers need to plan when medical products will arrive.
+Imagine a healthcare team planning its supplies for the coming weeks. The delivery schedule says that a batch of medical products will arrive on a particular date. If the actual date differs from the schedule, the team may need to adjust its plans. Procurement staff and logistics managers face a similar problem: they need to know what to expect, and where to investigate when the records suggest that something is not going according to plan.
 
-When recorded delivery dates differ from scheduled dates, this can create uncertainty for planning and supply chain management.
+A delivery that arrives before its scheduled date is not necessarily a problem, and a recorded late date does not necessarily mean that a patient went without treatment. The dataset does not contain evidence about patient outcomes or actual stock availability. This story is about the quality and usefulness of the delivery-timing information itself.
 
-But what patterns can we find in the delivery records? Were some types of deliveries more frequently recorded as late than others?
+This story draws on **10,324 product line-item records** from the PEPFAR Supply Chain Management System (SCMS) Delivery History Dataset, originally provided by USAID. The file contains 33 columns, including destination country, fulfillment method, scheduled and actual delivery dates, and line-item value. The recorded actual delivery dates span 2006–2015, with 2015 covering only part of the year.
 
-To explore these questions, this Data Story analyzes **10,324 product line-item records** from the SCMS Delivery History Dataset, covering **2006–2015**.
+### The question behind the story
 
-### Our Research Question
+**How did recorded delivery timing differ across fulfillment methods, years, destination countries, and line-item values between 2006 and 2015?**
 
-**How did recorded delivery performance differ across delivery methods, countries, and line-item values?**
-
-We also examine how these patterns changed across years.
-
-### Who Is This Story For?
+### Who this story is for
 
 This Data Story is intended for **supply chain managers, procurement professionals, and logistics analysts** who want to identify patterns worth investigating in historical delivery records.
 
 Our goal is not to prove why deliveries were late or to calculate definitive operational lead times. Instead, we use data visualizations to describe differences between scheduled and recorded actual delivery dates and raise useful questions.
 
-## The Main Finding
+## Nearly nine out of ten records were on or before schedule
 
-**Recorded delivery timing differed considerably across fulfillment methods, years, destination countries, and line-item values.**
+![Overall distribution of recorded delivery timing: 2,814 early, 6,324 exactly on schedule, and 1,186 late.](figures/overall_delivery_status.png){#fig-overall width="100%"}
 
-In the SCMS dataset, **11.49%** of product line-item records had an actual delivery date after their scheduled delivery date.
+Of the 10,324 records, **9,138 (88.51%)** were recorded on or before schedule. The remaining **1,186 (11.49%)** were late. At first glance, the numbers may suggest that late records were relatively uncommon. However, the rate combines two very different fulfillment methods.
 
-However, this overall percentage does not tell the whole story.
-
-Records fulfilled through Regional Distribution Centers (RDCs) were more frequently recorded as late than those fulfilled through Direct Drop. Late rates also differed between countries and increased across groups of line-item values.
-
-The following four visualizations explore these patterns and their possible implications for supply chain management.
-
-## Delivery Performance at a Glance
-
-| Measure | Result |
-|---|---:|
-| Total line-item records | 10,324 |
-| Recorded before schedule | 27.26% |
-| Recorded exactly on schedule | 61.26% |
-| Recorded after schedule | 11.49% |
-| Late rate — Direct Drop | 5.26% |
-| Late rate — RDC | 17.15% |
+The three categories are deliberately kept separate. Combining early and exactly-on-schedule records is useful for answering whether a scheduled date was exceeded, but it would hide the unusually large number of exact date matches. This becomes important later in the story.
 
 These percentages refer to **product line-item records, not independent shipments**.
 
 For this analysis, a record is classified as **early** if its actual delivery date precedes its scheduled date, **on time** if both dates are identical, and **late** if its actual date is later. These labels describe the dataset's recorded dates, not an independently verified measure of physical delivery reliability.
 
-## 1. Delivery Method Makes a Difference
+## RDC had more than three times the recorded late rate
 
 Our first finding concerns the difference between Direct Drop and RDC fulfillment.
 
@@ -76,17 +61,17 @@ The methods also differed in their percentage of records with exactly matching s
 - Direct Drop: **86.50%**
 - RDC: **38.27%**
 
-![Delivery status percentages for Direct Drop and RDC fulfillment](figures/delivery_methods.png){#fig-methods width="90%" fig-align="center"}
+![Delivery status percentages for Direct Drop and RDC fulfillment](figures/delivery_methods.png){#fig-methods width="100%" fig-align="center"}
 
-### What Does This Tell Us?
+The gap was **11.89 percentage points** (17.15% minus 5.26%). This is a meaningful difference in the records: Direct Drop had 259 late items out of 4,920, while RDC had 927 late items out of 5,404. RDC accounted for about 52.3% of all line items but 78.2% of the late line items. The larger count of RDC records alone cannot explain this gap.
 
-The two fulfillment methods show substantially different patterns of recorded delivery timing. RDC's late percentage was more than three times that of Direct Drop.
+The chart also shows that RDC had a larger early share (44.58%) than Direct Drop (8.23%). This means it would be misleading to describe every RDC record as less reliable. RDC records were more frequently recorded both before and after schedule, whereas Direct Drop had a larger concentration of identical dates. A comparison based only on whether the date was late would miss this important detail.
 
 However, this does not automatically mean that Direct Drop is the better fulfillment method. The methods may differ in their countries, products, scheduling practices, and data-recording procedures.
 
 To understand the comparison better, we next examine how the patterns changed over time.
 
-## 2. The Difference Changed Over Time
+## The gap became more visible after 2009
 
 Yearly results reveal an important detail hidden by the overall percentages.
 
@@ -97,13 +82,17 @@ For example, in **2014**:
 - **RDC: 37.37%** of line-item records were late.
 - **Direct Drop: 1.99%** of line-item records were late.
 
-![Late-record percentages by actual delivery year and fulfillment method](figures/late_deliveries_over_time.png){#fig-trends width="90%" fig-align="center"}
+![Recorded late rates by actual delivery year and fulfillment method, 2007–2015. The 2006 observations are omitted because only one RDC record was available.](figures/late_deliveries_over_time.png){#fig-trends width="100%" fig-align="center"}
 
-### Why Is This Important?
+The difference between fulfillment methods was not constant. In 2008, both methods had recorded late rates of about 1.4%. In 2011, RDC reached 36.20%, compared with 12.08% for Direct Drop. In 2012, the RDC rate fell to 10.34% before rising again. This is not a simple upward trend, and the overall RDC rate of 17.15% should not be interpreted as representative of every year.
 
-The difference between fulfillment methods was not constant.
+In 2014, the difference was 35.38 percentage points. The comparison is based on 669 RDC records and 904 Direct Drop records. These denominators show that the 2014 gap was not based on only a few observations.
 
 There was also a major shift in the share of RDC records with identical scheduled and actual delivery dates: **95.82% in 2008** compared with **6.29% in 2010**.
+
+![Share of line-item records with identical scheduled and actual delivery dates by method and year.](figures/exact_date_matches_over_time.png){#fig-exact width="100%"}
+
+The exact-match chart provides an important additional clue. While Direct Drop continued to have high exact-match percentages in most later years, the RDC share dropped abruptly. This change affects how the late-rate comparison should be interpreted.
 
 **Did delivery operations change, or did scheduling and date-recording practices change?**
 
@@ -111,13 +100,13 @@ The dataset does not establish the answer. The observed trend should not be trea
 
 **Year coverage note:** The latest recorded actual delivery date in the analyzed file is **14 September 2015**. Therefore, the figures for 2015 represent only the available part of that year, not a complete calendar year.
 
-## 3. Some Countries Had Higher Recorded Late Rates
+## Higher recorded late rates were concentrated in some destinations
 
 Recorded delivery timing also differed across destination countries.
 
 The dataset includes **43 countries**, but their numbers of line-item records differ considerably.
 
-To avoid ranking countries on very small numbers of records, we restricted this comparison to countries with at least **100 line-item records**. Sixteen countries met this threshold, accounting for **9,667 records**.
+To avoid ranking countries on very small numbers of records, we restricted this comparison to countries with at least **100 line-item records**. Sixteen countries met this threshold, accounting for **9,667 records**, or approximately 93.6% of all line items. The visual shows the ten eligible countries with the highest recorded late percentages. The threshold is a practical reporting choice, not a statistical test; it reduces the influence of very small groups.
 
 Among these countries, **Congo, DRC had the highest recorded late percentage at 24.92%**, followed by:
 
@@ -125,43 +114,60 @@ Among these countries, **Congo, DRC had the highest recorded late percentage at 
 - Zambia: **15.81%**
 - Zimbabwe: **14.31%**
 
-![Countries with the highest recorded late percentages among those with at least 100 records](figures/country_late_delivery_rates.png){#fig-countries width="90%" fig-align="center"}
+![Countries with the highest recorded late percentages among those with at least 100 records](figures/country_late_delivery_rates.png){#fig-countries width="100%" fig-align="center"}
 
-### Why Percentages Matter
+### Why percentages matter
 
 A country with more records may naturally have a larger number of late records.
 
 For example, Nigeria had **142 late line-item records**, compared with **83 for Congo, DRC**. However, Nigeria's recorded late percentage was **11.89%**, whereas Congo, DRC had **24.92%**.
 
-Comparing percentages is more informative than comparing counts alone. Even so, these country-level percentages may reflect different fulfillment methods, delivery years, products, and recording practices.
+Comparing percentages is more informative than comparing counts alone. The country chart labels each denominator beside its country name so readers can judge the scale of the comparison. The Democratic Republic of the Congo (listed as Congo, DRC in the data) had 333 records, and Nigeria had 1,194. Each percentage answers the same question: of the line items recorded for that country, what share exceeded their scheduled date?
+
+The count and the rate serve different purposes. A manager deciding where to review the largest number of individual late records might focus on Nigeria; a manager looking for a relatively high frequency of late records might start with Congo, DRC. Neither decision should be made without considering the context of the deliveries.
+
+Even so, these country-level percentages may reflect different fulfillment methods, delivery years, products, and recording practices.
 
 **They identify patterns in the recorded dates, not a verified ranking of countries' supply chain performance.** The dataset provider specifically cautions against using these records to determine definitive lead times by product or country; see the source notes below.
 
-## 4. Higher-Value Line Items Were More Often Recorded Late
+## Late records became more common as line-item value increased
 
 The fourth analysis explores whether recorded delivery timing differed by line-item value.
 
 **Line-item value** means the total value recorded for a product line item in US dollars. It is not necessarily the price of one individual product.
 
-We divided records with positive line-item values into four approximately equal-sized groups, using value boundaries calculated across both fulfillment methods.
+We divided the **10,307 positive-value records** into four approximately equal-sized groups, using value boundaries calculated across both fulfillment methods. This makes the categories comparable: each group contains about 2,577 line items, rather than an equal range of dollar values. The boundaries are shown below. Values are in US dollars and rounded for display.
+
+| Value group | Approximate boundaries (USD) | Records | Late rate |
+|---|---|---:|---:|
+| Lowest 25% | Up to $4,392.59 | 2,577 | 6.79% |
+| Lower-middle 25% | Above $4,392.59 to $30,612.50 | 2,577 | 10.17% |
+| Upper-middle 25% | Above $30,612.50 to $166,739.98 | 2,576 | 12.42% |
+| Highest 25% | Above $166,739.98 | 2,577 | 16.61% |
+
+The calculations use the unrounded quartile boundaries.
 
 Across both methods, the recorded late percentage increased from **6.79% in the lowest-value group** to **16.61% in the highest-value group**.
 
 To explore this pattern further, we also compared value groups separately for Direct Drop and RDC.
 
-![Recorded late percentages by line-item value group and fulfillment method](figures/product_value_late_delivery.png){#fig-values width="90%" fig-align="center"}
-
-### What Did We Discover?
+![Recorded late percentages by line-item value group and fulfillment method](figures/product_value_late_delivery.png){#fig-values width="100%" fig-align="center"}
 
 For **Direct Drop**, recorded late percentages increased from **1.66%** in the lowest-value group to **12.97%** in the highest-value group.
 
 For **RDC**, they increased from **14.77%** to **19.26%**.
 
-The increase was more pronounced for Direct Drop. This indicates an **association** between line-item value and the recorded late status; it does not show that more expensive line items caused delays.
+The increase was more pronounced for Direct Drop. Its recorded late rate rose by 11.31 percentage points between the lowest and highest groups, compared with 4.49 points for RDC. The combined rate increased by 9.82 points. The middle groups also had rates between the two extremes, so the pattern is not solely a comparison of the highest and lowest groups.
+
+For procurement teams, the distinction between line-item value and unit price is important. A high-value line item may represent a large quantity of a low-cost product, rather than a single expensive medical product.
+
+The chart does not establish the amount of financial loss or delay-related cost; those measures are not available in the analysis.
+
+This indicates an **association** between line-item value and the recorded late status; it does not show that more expensive line items caused delays.
 
 Product types, quantities, destinations, years, and other order characteristics may differ across the groups.
 
-## 5. Are We Counting Shipments or Product Records?
+## The main difference remains after grouping related records
 
 A key methodological limitation is that the dataset contains **product line-item records**, rather than one independent row per physical shipment.
 
@@ -174,11 +180,17 @@ This produced **7,030 method-and-document groups** from the 10,324 line-item rec
 | Direct Drop | 3,590 | 6.94% |
 | RDC | 3,440 | 16.16% |
 
-The grouped results show a similar overall difference: RDC document groups were more likely to contain at least one late line item.
+![Comparison of line-item late rates and document groups with at least one late item, by fulfillment method.](figures/document_group_comparison.png){#fig-docs width="100%"}
+
+The grouped results show a similar overall difference: RDC document groups were more likely to contain at least one late line item. There were 249 such groups for Direct Drop and 556 for RDC.
+
+The gap between methods narrowed from 11.89 points for line items to 9.22 points for document groups, but it did not disappear.
+
+This supplementary check addresses a concern about counting related rows repeatedly. It does not create a new shipment-level measure. A group with multiple products has more opportunities to contain at least one late item than a group with one product, so the two measures answer different questions.
 
 However, a document group with a late line item does not necessarily represent an entirely late physical shipment. Document numbers should **not** automatically be treated as unique shipment identifiers.
 
-## 6. What Could Supply Chain Managers Learn?
+## Where managers could investigate first
 
 These descriptive results suggest several useful directions for further investigation.
 
@@ -186,21 +198,33 @@ These descriptive results suggest several useful directions for further investig
 
 Because recorded timing differs between Direct Drop and RDC, managers could review how scheduled and actual dates are established and entered for both methods.
 
+For example, is the scheduled date the original commitment or a date revised during the delivery process? Does the actual date represent receipt by the intended customer or an earlier administrative event?
+
+A shared definition should be agreed before using late rates to judge a process.
+
 ### Second, investigate changes over time
 
 The shift in RDC late rates after 2009 deserves attention, especially when considered alongside the sharp decrease in exact date matches.
+
+Where historical system records are available, managers could check whether scheduling rules, data entry, or reporting systems changed around 2010.
+
+This is a proposed validation step, not a claim that any particular system change occurred.
 
 ### Third, review destinations with higher recorded late percentages
 
 The country comparison can help prioritize deeper analyses, provided that differences in routes, products, years, and methods are taken into account.
 
+A useful next step is to compare similar deliveries within the same method and year rather than to use an unadjusted country ranking as a performance target.
+
 ### Fourth, examine higher-value line items
 
 Managers could investigate whether product types, quantities, destinations, or order characteristics explain why the higher-value groups had more recorded late items.
 
+After validating the date fields, they could monitor high-value records with recurring timing differences. The aim would be to improve planning and follow-up, not to assume that higher prices cause delays.
+
 **These are questions for further investigation, not confirmed causes of delays or definitive performance rankings.**
 
-## 7. Limitations of the Analysis
+## Limitations
 
 Several limitations are important when interpreting these findings.
 
@@ -236,23 +260,20 @@ The latest recorded actual delivery date is **14 September 2015**, so the 2015 y
 
 The patterns identify associations and questions for further analysis. They do **not** establish causal relationships or operational performance differences.
 
-## 8. Conclusion
+## Conclusion
 
-Our research question was:
+The overall late rate of 11.49% masks important differences. The four comparisons show why a single number is insufficient for understanding historical medical delivery records.
 
-**How did recorded delivery performance differ across delivery methods, countries, and line-item values?**
-
-The analysis showed differences across all three dimensions and important changes across years.
-
-- **Fulfillment method:** RDC records had a higher late percentage than Direct Drop, although this difference changed over time.
+- **Fulfillment method:** 17.15% of RDC line items were recorded late, compared with 5.26% of Direct Drop line items.
+- **Year:** The late-rate gap changed over time, and the change in RDC exact date matches around 2010 calls for further validation.
 - **Destination country:** Congo, DRC had the highest recorded late percentage among countries with at least 100 line-item records.
 - **Line-item value:** Higher-value groups were more frequently recorded as late, particularly for Direct Drop.
 
-These findings illustrate why a single overall percentage is not enough to describe patterns in historical supply chain records.
+For managers, the first priority is to validate the delivery-date records and compare similar deliveries before making operational decisions.
 
 **The central lesson is that visualization can identify where to look more closely, but additional operational evidence is needed to understand why the recorded differences occurred.**
 
-## Data Source and Method
+## Data source and reproducibility
 
 **Dataset:** PEPFAR Supply Chain Management System (SCMS) Delivery History; CSV file dated September 29, 2015.
 
@@ -268,7 +289,7 @@ These findings illustrate why a single overall percentage is not enough to descr
 
 **Additional dataset description:** [PEPFAR SCMS Delivery History catalog record](https://datasets.ai/datasets/pepfar-supply-chain-management-system-scms-delivery-history).
 
-**Analysis tools:** Python, pandas, Matplotlib, and Quarto.
+**Analysis tools:** Python, pandas, NumPy, Matplotlib, and Quarto. The [Technical Appendix](01_data_exploration.qmd) contains the complete data preparation, calculations and chart-generation code. Readers who prefer a shorter version can also view the [presentation](presentation.qmd).
 
 **Delivery timing measure:** Recorded actual delivery date minus scheduled delivery date, measured in calendar days.
 
@@ -280,8 +301,19 @@ These findings illustrate why a single overall percentage is not enough to descr
 
 **Product-value comparison:** Four groups based on positive line-item values; nonpositive values excluded.
 
-**Interpretation warning:** The dataset documentation cautions that it should not be used to determine definitive product- or country-level lead times because an order may have different delivery dates, origins, and other characteristics. Accordingly, this Data Story compares **recorded scheduled-versus-actual date differences**. It does not claim to measure actual transit time, verify operational delivery performance, or identify causes of delays.
+**Interpretation warning:** The dataset documentation cautions that it should not be used to determine definitive product- or country-level lead times because an order may have different delivery dates, origins, and other characteristics.
 
-### Dataset Reference
+Accordingly, this Data Story compares **recorded scheduled-versus-actual date differences**. It does not claim to measure actual transit time, verify operational delivery performance, or identify causes of delays.
+
+### Dataset reference
 
 United States Agency for International Development (USAID). (2015). *PEPFAR Supply Chain Management System (SCMS) Delivery History* [Dataset; file dated September 29, 2015]. Public copy distributed as *Supply Chain Shipment Pricing Data* on Kaggle by Apoorv Patne. [Dataset access page](https://www.kaggle.com/datasets/apoorvwatsky/supply-chain-shipment-pricing-data).
+
+### AI Assistance
+
+Generative AI was used as a supporting tool for project 
+planning, report structuring, language refinement, and 
+selected technical tasks. All analytical findings are based 
+on the original dataset, with the methodology and source 
+code documented in the technical appendix to ensure 
+transparency and reproducibility.
